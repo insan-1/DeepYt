@@ -1,0 +1,17 @@
+{
+  "name": "deepyt",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DeepYt — 100% Free, Open-Source YouTube Modification & Subscription Folders Extension for Zen Browser / Firefox",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "icons": "node scripts/generate-icons.mjs",
+    "test:zen": "web-ext run --firefox=\"C:\\Program Files\\Zen Browser\\zen.exe\" --ignore-files _reference _reference/** tests tests/** scripts scripts/** dist dist/** AGENTS.md OPTIMIZATIONS.md SECURITY_AUDIT.md ARCHITECTURE.md README.md PRIVACY.md LICENSE .gitignore package.json package-lock.json test-zen.bat DeepYtlogojpeg.jpeg DeepYtlogo.jpeg *.jpeg *.jpg *.png",
+    "lint": "web-ext lint --ignore-files _reference _reference/** tests tests/** scripts scripts/** dist dist/** AGENTS.md OPTIMIZATIONS.md SECURITY_AUDIT.md ARCHITECTURE.md README.md PRIVACY.md LICENSE .gitignore package.json package-lock.json test-zen.bat DeepYtlogojpeg.jpeg DeepYtlogo.jpeg *.jpeg *.jpg *.png",
+    "build": "web-ext build --overwrite-dest --ignore-files _reference _reference/** tests tests/** scripts scripts/** dist dist/** AGENTS.md OPTIMIZATIONS.md SECURITY_AUDIT.md ARCHITECTURE.md README.md PRIVACY.md LICENSE .gitignore package.json package-lock.json test-zen.bat DeepYtlogojpeg.jpeg DeepYtlogo.jpeg *.jpeg *.jpg *.png",
+    "build:chrome": "node scripts/build-chrome.mjs"
+  },
+  "devDependencies": {
+    "web-ext": "^8.3.0"
+  }
+}

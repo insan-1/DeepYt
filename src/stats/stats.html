@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepYt — İzleme Analizi</title>
+  <link rel="stylesheet" href="stats.css">
+</head>
+<body>
+  <div id="dyt-stats-app" class="dyt-stats-app">
+    <header class="dyt-stats-header">
+      <div class="dyt-stats-brand">
+        <img src="../../assets/icons/icon-32.png" alt="DeepYt" class="dyt-stats-logo">
+        <div>
+          <h1 id="dyt-stats-title" class="dyt-stats-title">DeepYt İzleme Analizi</h1>
+          <p id="dyt-stats-subtitle" class="dyt-stats-subtitle">Sıfır izleme, %100 yerel istatistikler</p>
+        </div>
+      </div>
+      <div class="dyt-stats-header-actions">
+        <button id="dyt-stats-lang-btn" type="button" class="dyt-btn-ghost">TR</button>
+        <button id="dyt-stats-theme-btn" type="button" class="dyt-btn-ghost">🌙</button>
+        <button id="dyt-stats-refresh-btn" type="button" class="dyt-btn-secondary">↻ Yenile</button>
+      </div>
+    </header>
+
+    <main class="dyt-stats-main">
+      <!-- 1. Üst Özet Kartları -->
+      <section id="dyt-summary-grid" class="dyt-summary-grid"></section>
+
+      <!-- 2. GitHub Tarzı Takvim Isı Haritası -->
+      <section class="dyt-panel">
+        <div class="dyt-panel-head">
+          <div>
+            <h2 id="dyt-heatmap-title" class="dyt-panel-title">İzleme Takvimi</h2>
+            <p id="dyt-heatmap-desc" class="dyt-panel-desc"></p>
+          </div>
+          <div id="dyt-heatmap-ranges" class="dyt-pill-group"></div>
+        </div>
+        <div id="dyt-heatmap-wrap" class="dyt-heatmap-wrap"></div>
+        <div id="dyt-day-detail" class="dyt-day-detail" hidden></div>
+      </section>
+
+      <!-- 3. 24 Saatlik İzleme Ritmi + 4. Klasör & Shorts Dağılımı -->
+      <div class="dyt-two-col">
+        <section class="dyt-panel">
+          <div class="dyt-panel-head">
+            <div>
+              <h2 id="dyt-rhythm-title" class="dyt-panel-title">24 Saatlik İzleme Ritmi</h2>
+            </div>
+            <div id="dyt-rhythm-filters" class="dyt-pill-group"></div>
+          </div>
+          <div id="dyt-rhythm-chart" class="dyt-rhythm-chart"></div>
+          <p id="dyt-rhythm-insight" class="dyt-insight-pill"></p>
+        </section>
+
+        <section class="dyt-panel">
+          <div class="dyt-panel-head">
+            <div>
+              <h2 id="dyt-breakdown-title" class="dyt-panel-title">Klasör &amp; Shorts Dağılımı</h2>
+            </div>
+            <span id="dyt-breakdown-total" class="dyt-muted"></span>
+          </div>
+          <div id="dyt-breakdown-list" class="dyt-breakdown-list"></div>
+        </section>
+      </div>
+
+      <!-- 5. Yönetim & Yedekleme Çubuğu -->
+      <section class="dyt-panel dyt-manage-bar">
+        <div class="dyt-manage-left">
+          <button id="dyt-export-stats-btn" type="button" class="dyt-btn-secondary"></button>
+          <select id="dyt-import-mode-select" class="dyt-select"></select>
+          <button id="dyt-import-stats-btn" type="button" class="dyt-btn-secondary"></button>
+          <button id="dyt-pause-track-btn" type="button" class="dyt-btn-secondary"></button>
+        </div>
+        <div class="dyt-manage-right">
+          <span id="dyt-stats-status" class="dyt-status-msg"></span>
+          <button id="dyt-reset-stats-btn" type="button" class="dyt-btn-danger"></button>
+        </div>
+      </section>
+    </main>
+
+    <input id="dyt-stats-file-input" type="file" accept="application/json,.json" hidden>
+  </div>
+  <script src="../shared/browser-api.js"></script>
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="stats.js"></script>
+</body>
+</html>

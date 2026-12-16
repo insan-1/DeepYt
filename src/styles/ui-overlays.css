@@ -1,0 +1,688 @@
+/* ==========================================================================
+   DeepYt — Sayfa İçi Arayüz & Abonelik Klasörleme Stilleri (dyt-folder-*)
+   YouTube Light & Dark (html[dark]) temalarına otomatik uyumludur.
+   ========================================================================== */
+
+:root {
+  --dyt-bg: #ffffff;
+  --dyt-bg-elevated: #f8f9fa;
+  --dyt-bg-hover: rgba(0, 0, 0, 0.06);
+  --dyt-text: #0f0f0f;
+  --dyt-text-muted: #606060;
+  --dyt-border: rgba(0, 0, 0, 0.12);
+  --dyt-accent: #e11d48;
+  --dyt-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+html[dark] {
+  --dyt-bg: #181a20;
+  --dyt-bg-elevated: #22252d;
+  --dyt-bg-hover: rgba(255, 255, 255, 0.1);
+  --dyt-text: #f1f1f1;
+  --dyt-text-muted: #aaaaaa;
+  --dyt-border: rgba(255, 255, 255, 0.14);
+  --dyt-accent: #e11d48;
+  --dyt-shadow: 0 10px 32px rgba(0, 0, 0, 0.5);
+}
+
+:where(.dyt-pos-rel) {
+  position: relative;
+}
+
+/* --- Abonelikler Sayfası Üst Çip Barı --- */
+.dyt-folder-chip-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--dyt-border);
+  background: transparent;
+  font-family: "Roboto", "Arial", sans-serif;
+}
+
+.dyt-folder-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--dyt-border);
+  background: var(--dyt-bg-hover);
+  color: var(--dyt-text);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.dyt-folder-chip:hover {
+  border-color: var(--dyt-chip-color, var(--dyt-accent));
+}
+
+.dyt-folder-chip.is-active {
+  background: var(--dyt-chip-color, var(--dyt-accent));
+  border-color: var(--dyt-chip-color, var(--dyt-accent));
+  color: #ffffff;
+}
+
+.dyt-folder-chip-count {
+  font-size: 11px;
+  opacity: 0.82;
+}
+
+.dyt-folder-load-more {
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px dashed var(--dyt-border);
+  background: transparent;
+  color: var(--dyt-text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dyt-folder-load-more:hover {
+  color: var(--dyt-text);
+  border-color: var(--dyt-accent);
+}
+
+/* --- Sol Menü "Klasörlerim" Bölümü --- */
+.dyt-folder-sidebar-section {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--dyt-border);
+  font-family: "Roboto", "Arial", sans-serif;
+}
+
+.dyt-folder-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dyt-text);
+}
+
+.dyt-folder-sidebar-item {
+  margin-bottom: 2px;
+}
+
+.dyt-folder-sidebar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--dyt-text);
+  font-size: 13px;
+  user-select: none;
+}
+
+.dyt-folder-sidebar-row:hover {
+  background: var(--dyt-bg-hover);
+}
+
+.dyt-folder-sidebar-row.is-active {
+  background: var(--dyt-bg-hover);
+  font-weight: 600;
+}
+
+.dyt-folder-sidebar-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dyt-folder-sidebar-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dyt-folder-sidebar-toggle {
+  background: none;
+  border: none;
+  color: var(--dyt-text-muted);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 2px 4px;
+}
+
+.dyt-folder-sidebar-channels {
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.dyt-folder-sidebar-channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--dyt-text-muted);
+  font-size: 12px;
+}
+
+.dyt-folder-sidebar-channel:hover {
+  background: var(--dyt-bg-hover);
+  color: var(--dyt-text);
+}
+
+.dyt-folder-sidebar-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--dyt-bg-hover);
+  flex-shrink: 0;
+}
+
+/* --- Tek Tık "Klasöre Ekle" Butonu & Popover --- */
+.dyt-folder-assign-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 18px;
+  border: 1px solid var(--dyt-border);
+  background: var(--dyt-bg-hover);
+  color: var(--dyt-text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.dyt-folder-assign-btn:hover {
+  border-color: var(--dyt-accent);
+}
+
+.dyt-folder-card-btn {
+  position: absolute;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(17, 19, 24, 0.86);
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.dyt-folder-card-btn.pos-top-left {
+  top: 6px;
+  left: 6px;
+  right: auto;
+  bottom: auto;
+}
+
+.dyt-folder-card-btn.pos-top-right {
+  top: 6px;
+  right: 6px;
+  left: auto;
+  bottom: auto;
+}
+
+.dyt-folder-card-btn.pos-bottom-left {
+  bottom: 34px;
+  left: 6px;
+  top: auto;
+  right: auto;
+}
+
+.dyt-folder-card-btn.pos-bottom-right {
+  bottom: 34px;
+  right: 6px;
+  top: auto;
+  left: auto;
+}
+
+.dyt-folder-card-btn.pos-meta {
+  position: relative;
+  z-index: 5;
+  pointer-events: auto !important;
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  vertical-align: middle;
+  font-size: 12px;
+  opacity: 0.72;
+  box-shadow: none;
+  background: var(--dyt-bg-hover);
+  color: var(--dyt-text);
+  border: 1px solid var(--dyt-border);
+}
+
+.dyt-folder-card-btn.pos-meta.is-assigned {
+  opacity: 1;
+  background: var(--dyt-bg-elevated);
+  border: 1.5px solid var(--dyt-card-color, var(--dyt-accent));
+}
+
+.dyt-folder-card-btn.is-assigned {
+  display: flex;
+  border: 1.5px solid var(--dyt-card-color, var(--dyt-accent));
+  background: rgba(17, 19, 24, 0.92);
+}
+
+.dyt-folder-card-btn:hover {
+  transform: scale(1.06);
+}
+
+.dyt-folder-custom-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.dyt-folder-popover-del {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--dyt-text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+.dyt-folder-popover-del:hover {
+  color: var(--dyt-text);
+  background: var(--dyt-bg-hover);
+}
+
+.dyt-folder-popover-del.is-confirming {
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dyt-folder-popover-warn {
+  padding: 4px 10px;
+  font-size: 11px;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.dyt-folder-context-menu {
+  position: fixed;
+  z-index: 99999;
+  min-width: 170px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--dyt-border);
+  background: var(--dyt-bg);
+  color: var(--dyt-text);
+  box-shadow: var(--dyt-shadow);
+  font-family: "Roboto", "Arial", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dyt-folder-context-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--dyt-text);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dyt-folder-context-item:hover {
+  background: var(--dyt-bg-hover);
+}
+
+.dyt-folder-context-item.is-danger {
+  color: #ef4444;
+}
+
+/* ==========================================================================
+   Oynatıcı Güç Araçları (OSD, Mini Oynatıcı, Işıkları Kapat, Kontrol Çubuğu)
+   ========================================================================== */
+
+.dyt-player-osd {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(15, 17, 22, 0.85);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: "Roboto", "Arial", sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.dyt-player-osd.is-visible {
+  opacity: 1;
+}
+
+/* Yatay Ayna (Flip) */
+.dyt-video-flipped video.html5-main-video {
+  transform: scaleX(-1) !important;
+}
+
+/* Gerçek Kalan Süre */
+.dyt-real-remaining {
+  margin-left: 6px;
+  font-size: 11px;
+  opacity: 0.82;
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+/* Işıkları Kapat (Dimmer) */
+#dyt-lights-off-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  background: rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-player_lights_off="true"] #movie_player {
+  position: relative;
+  z-index: 2105 !important;
+}
+
+/* Mini Oynatıcı (IntersectionObserver) */
+.dyt-mini-player-fixed {
+  position: fixed !important;
+  z-index: 2200 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+.dyt-mini-player-fixed.size-320x180 {
+  width: 320px !important;
+  height: 180px !important;
+}
+.dyt-mini-player-fixed.size-400x225 {
+  width: 400px !important;
+  height: 225px !important;
+}
+.dyt-mini-player-fixed.size-480x270 {
+  width: 480px !important;
+  height: 270px !important;
+}
+
+.dyt-mini-player-fixed.pos-top-left {
+  top: 68px !important;
+  left: 16px !important;
+}
+.dyt-mini-player-fixed.pos-top-right {
+  top: 68px !important;
+  right: 16px !important;
+}
+.dyt-mini-player-fixed.pos-bottom-left {
+  bottom: 16px !important;
+  left: 16px !important;
+}
+.dyt-mini-player-fixed.pos-bottom-right {
+  bottom: 16px !important;
+  right: 16px !important;
+}
+
+.dyt-mini-player-fixed video.html5-main-video {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+}
+
+.dyt-mini-close-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 65;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Oynatıcı Altı Özelleştirilebilir Kontrol Çubuğu */
+.dyt-player-under-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  margin: 8px auto 4px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 10px;
+  background: var(--dyt-bg-elevated);
+  border: 1px solid var(--dyt-border);
+  font-family: "Roboto", "Arial", sans-serif;
+}
+
+.dyt-player-bar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--dyt-border);
+  background: var(--dyt-bg-hover);
+  color: var(--dyt-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dyt-player-bar-btn:hover {
+  border-color: var(--dyt-accent);
+}
+
+.dyt-player-bar-btn.is-active {
+  background: var(--dyt-accent);
+  border-color: var(--dyt-accent);
+  color: #ffffff;
+}
+
+.dyt-folder-popover {
+  position: fixed;
+  z-index: 99999;
+  width: 260px;
+  max-height: 360px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--dyt-border);
+  background: var(--dyt-bg);
+  color: var(--dyt-text);
+  box-shadow: var(--dyt-shadow);
+  font-family: "Roboto", "Arial", sans-serif;
+  overflow: hidden;
+}
+
+.dyt-folder-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--dyt-border);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dyt-folder-popover-close {
+  background: none;
+  border: none;
+  color: var(--dyt-text-muted);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dyt-folder-popover-list {
+  overflow-y: auto;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 210px;
+}
+
+.dyt-folder-popover-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.dyt-folder-popover-row:hover {
+  background: var(--dyt-bg-hover);
+}
+
+.dyt-folder-popover-new {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--dyt-border);
+  background: var(--dyt-bg-elevated);
+}
+
+.dyt-folder-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--dyt-border);
+  background: var(--dyt-bg);
+  color: var(--dyt-text);
+  font-size: 12px;
+}
+
+.dyt-folder-btn-primary {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  background: var(--dyt-accent);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dyt-folder-btn-secondary {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--dyt-border);
+  background: transparent;
+  color: var(--dyt-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* --- /feed/channels Toplu Atama Modalı --- */
+.dyt-folder-bulk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--dyt-border);
+  font-family: "Roboto", "Arial", sans-serif;
+}
+
+.dyt-folder-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.dyt-folder-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--dyt-border);
+  background: var(--dyt-bg);
+  color: var(--dyt-text);
+  box-shadow: var(--dyt-shadow);
+  font-family: "Roboto", "Arial", sans-serif;
+  overflow: hidden;
+}
+
+.dyt-folder-modal-body {
+  padding: 12px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dyt-folder-modal-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid var(--dyt-border);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.dyt-folder-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--dyt-border);
+  background: var(--dyt-bg-elevated);
+}

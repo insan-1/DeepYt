@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "DeepYt",
+  "version": "0.1.0",
+  "description": "YouTube arayüzünü özelleştiren, dikkat dağıtıcıları gizleyen ve yerel abonelik klasörleme sunan ücretsiz açık kaynak eklenti.",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "DeepYt",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    }
+  },
+  "background": {
+    "scripts": [
+      "src/shared/browser-api.js",
+      "src/shared/defaults.js",
+      "src/shared/storage.js",
+      "src/background/service-worker.js"
+    ]
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://www.youtube.com/*",
+    "*://m.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*"
+      ],
+      "css": [
+        "src/styles/hide-rules.css",
+        "src/styles/ui-overlays.css"
+      ],
+      "js": [
+        "src/shared/browser-api.js",
+        "src/shared/defaults.js",
+        "src/shared/i18n.js",
+        "src/shared/storage.js",
+        "src/content/core/page-context.js",
+        "src/content/core/bootstrap.js",
+        "src/content/core/observer.js",
+        "src/content/modules/redirects.js",
+        "src/content/modules/dom-markers.js",
+        "src/content/modules/filters.js",
+        "src/content/modules/clickbait.js",
+        "src/content/modules/ads.js",
+        "src/content/modules/player-ux.js",
+        "src/content/modules/reveal-boxes.js",
+        "src/content/modules/productivity.js",
+        "src/content/modules/watch-tracker.js",
+        "src/content/modules/folders.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "deepyt@local",
+      "strict_min_version": "121.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

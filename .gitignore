@@ -1,0 +1,14 @@
+# Dependencies & build artifacts
+node_modules/
+web-ext-artifacts/
+dist/
+
+# Reference repository (never shipped or committed)
+_reference/
+
+# OS, raw assets & editor files
+*.jpeg
+*.jpg
+.DS_Store
+Thumbs.db
+*.log

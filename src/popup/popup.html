@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepYt</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="dyt-app" class="dyt-app">
+    <!-- Üst Bar -->
+    <header class="dyt-topbar">
+      <div class="dyt-brand">
+        <img src="../../assets/icons/icon-32.png" alt="DeepYt" class="dyt-brand-icon">
+        <span class="dyt-brand-name">DeepYt</span>
+      </div>
+
+      <div class="dyt-search-wrap">
+        <input id="dyt-search" type="search" class="dyt-search-input" placeholder="Ayar ara...">
+      </div>
+
+      <div class="dyt-topbar-actions">
+        <select id="dyt-profile-select" class="dyt-select-sm" title="Profil">
+          <option value="normal">Normal</option>
+          <option value="focus">Odak</option>
+          <option value="custom">Özel</option>
+        </select>
+
+        <button id="dyt-lang-btn" type="button" class="dyt-icon-btn" title="TR / EN">TR</button>
+        <button id="dyt-theme-btn" type="button" class="dyt-icon-btn" title="Tema">🌙</button>
+        <button id="dyt-power-btn" type="button" class="dyt-power-btn" title="Güç">⏻</button>
+        <button id="dyt-popout-btn" type="button" class="dyt-icon-btn" title="Sekmede Aç ↗">↗</button>
+        <button id="dyt-gear-btn" type="button" class="dyt-icon-btn" title="Ayarlar">⚙</button>
+      </div>
+    </header>
+
+    <!-- Gövde: Sol Sekmeler + Sağ İçerik -->
+    <div class="dyt-main">
+      <aside class="dyt-sidebar">
+        <div class="dyt-filter-pills">
+          <button id="dyt-filter-all" type="button" class="dyt-pill is-active">Tümü</button>
+          <button id="dyt-filter-active" type="button" class="dyt-pill">Aktif (0)</button>
+        </div>
+        <nav id="dyt-tabs" class="dyt-tabs"></nav>
+      </aside>
+
+      <main id="dyt-content" class="dyt-content"></main>
+    </div>
+
+    <!-- Alt Bar -->
+    <footer class="dyt-footer">
+      <div class="dyt-footer-meta">
+        <span id="dyt-footer-profile" class="dyt-badge">Normal</span>
+        <span id="dyt-footer-watchtime" class="dyt-muted">Bugün: 0 dk</span>
+      </div>
+      <div class="dyt-footer-actions">
+        <span id="dyt-status-msg" class="dyt-status-msg"></span>
+        <button id="dyt-reload-btn" type="button" class="dyt-btn-secondary">↻ Sekmeyi Yenile</button>
+      </div>
+    </footer>
+
+    <!-- Dişli Menüsü / Modal Katmanı -->
+    <div id="dyt-modal-backdrop" class="dyt-modal-backdrop" hidden>
+      <div class="dyt-modal">
+        <div class="dyt-modal-header">
+          <span id="dyt-modal-title">Ayarlar</span>
+          <button id="dyt-modal-close" type="button" class="dyt-icon-btn">✕</button>
+        </div>
+        <div id="dyt-modal-body" class="dyt-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Kilit Ekranı Katmanı -->
+    <div id="dyt-lock-overlay" class="dyt-lock-overlay" hidden>
+      <div class="dyt-lock-card">
+        <h3>🔒 DeepYt Kilitli</h3>
+        <p id="dyt-lock-desc" class="dyt-muted"></p>
+        <div id="dyt-lock-challenge" class="dyt-lock-challenge"></div>
+        <input id="dyt-lock-input" type="password" class="dyt-input" placeholder="" hidden>
+        <button id="dyt-lock-unlock-btn" type="button" class="dyt-btn-primary">Kilidi Aç</button>
+        <p id="dyt-lock-error" class="dyt-error"></p>
+      </div>
+    </div>
+
+    <!-- Gizli JSON Dosya Seçici -->
+    <input id="dyt-file-input" type="file" accept="application/json,.json" hidden>
+  </div>
+
+  <script src="../shared/browser-api.js"></script>
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

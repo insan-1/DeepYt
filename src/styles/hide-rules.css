@@ -1,0 +1,560 @@
+/* ==========================================================================
+   DeepYt — Sıfır FOUC Hibrit "uBlock Seviyesi" Saf CSS Gizleme ve Düzen Kuralları
+   Tüm kurallar html[data-dyt-global_enable="true"] altında document_start'ta çalışır.
+   ========================================================================== */
+
+/* --- 1. STATİK UI ÖĞELERİ: uBlock Seviyesi Sıfır Piksel Kaldırma --- */
+html[data-dyt-global_enable="true"] #masthead-ad,
+html[data-dyt-global_enable="true"] ytd-carousel-ad-renderer,
+html[data-dyt-global_enable="true"] .ytd-display-ad-renderer,
+html[data-dyt-global_enable="true"] ytd-ad-slot-renderer,
+html[data-dyt-global_enable="true"] ytd-action-companion-ad-renderer,
+html[data-dyt-global_enable="true"] ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+html[data-dyt-global_enable="true"] ytm-companion-ad-renderer,
+html[data-dyt-global_enable="true"] ytm-promoted-sparkles-web-renderer,
+
+/* --- Üst Bar (Masthead) & Promo/Anket Bannerları --- */
+html[data-dyt-global_enable="true"][data-dyt-hide_voice_search="true"] #voice-search-button,
+html[data-dyt-global_enable="true"][data-dyt-hide_voice_search="true"] ytd-masthead #voice-search-button,
+html[data-dyt-global_enable="true"][data-dyt-hide_create_button="true"] ytd-masthead ytd-topbar-menu-button-renderer:has(button[aria-label*="Oluştur" i], button[aria-label*="Create" i], yt-icon[icon*="video_call"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_create_button="true"] ytd-masthead ytd-button-renderer:has(button[aria-label*="Oluştur" i], button[aria-label*="Create" i]),
+html[data-dyt-global_enable="true"][data-dyt-hide_create_button="true"] ytd-masthead button[aria-label*="Oluştur" i],
+html[data-dyt-global_enable="true"][data-dyt-hide_create_button="true"] ytd-masthead button[aria-label*="Create" i],
+html[data-dyt-global_enable="true"][data-dyt-hide_promo_banners="true"] ytd-banner-promo-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_promo_banners="true"] ytd-banner-promo-renderer #dismissible,
+html[data-dyt-global_enable="true"][data-dyt-hide_promo_banners="true"] ytd-statement-banner-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_promo_banners="true"] ytd-statement-banner-renderer #dismissible,
+html[data-dyt-global_enable="true"][data-dyt-hide_promo_banners="true"] ytd-mealbar-promo-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_promo_banners="true"] ytd-mealbar-promo-renderer #dismissible,
+html[data-dyt-global_enable="true"][data-dyt-hide_promo_banners="true"] ytd-primetime-promo-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_promo_banners="true"] ytd-primetime-promo-renderer #dismissible,
+html[data-dyt-global_enable="true"][data-dyt-hide_promo_banners="true"] ytd-single-option-survey-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_promo_banners="true"] ytd-single-option-survey-renderer #dismissible,
+
+/* --- A. General (Genel) --- */
+html[data-dyt-global_enable="true"][data-dyt-hide_all_shorts="true"] a[title="Shorts"],
+html[data-dyt-global_enable="true"][data-dyt-hide_all_shorts="true"] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_all_shorts="true"] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html[data-dyt-global_enable="true"][data-dyt-hide_all_shorts="true"] ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_all_shorts="true"] ytd-reel-shelf-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_all_shorts="true"] ytm-reel-shelf-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_all_shorts="true"] grid-shelf-view-model.ytGridShelfViewModelHost,
+
+html[data-dyt-global_enable="true"][data-dyt-disable_play_on_hover="true"] #video-preview,
+html[data-dyt-global_enable="true"][data-dyt-disable_play_on_hover="true"] ytd-thumbnail-overlay-loading-preview-renderer[is-preview-loading],
+
+html[data-dyt-global_enable="true"][data-dyt-hide_members_only="true"] [data-dyt-members-only="true"],
+html[data-dyt-global_enable="true"][data-dyt-watched_filter_mode="hide"] [data-dyt-watched="true"],
+
+/* --- B. Homepage (Ana Sayfa) --- */
+html[data-dyt-global_enable="true"][data-dyt-hide_homepage="true"] ytd-browse[page-subtype="home"],
+html[data-dyt-global_enable="true"][data-dyt-hide_homepage="true"] div[tab-identifier="FEwhat_to_watch"] .rich-grid-renderer-contents,
+html[data-dyt-global_enable="true"][data-dyt-hide_homepage_header="true"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > div#header,
+html[data-dyt-global_enable="true"][data-dyt-hide_homepage_header="true"] div[tab-identifier="FEwhat_to_watch"] div.chip-bar-contents,
+html[data-dyt-global_enable="true"][data-dyt-hide_all_but_first_row="true"] ytd-browse[page-subtype="home"] ytd-rich-item-renderer[data-dyt-hidden-row="true"],
+html[data-dyt-global_enable="true"][data-dyt-hide_all_but_first_row="true"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-continuation-item-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_extra_rows="true"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-rich-section-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_extra_rows="true"] div[tab-identifier="FEwhat_to_watch"] ytm-reel-shelf-renderer,
+html[data-dyt-global_enable="true"][data-dyt-disable_homepage_infinite_scroll="true"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-continuation-item-renderer,
+html[data-dyt-global_enable="true"][data-dyt-disable_homepage_infinite_scroll="true"] div.rich-grid-renderer-contents > ytm-continuation-item-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_playables="true"] *[data-dyt-is-playable="true"],
+
+/* --- C. Left Navbar (Sol Menü & Tekil Öğeler) --- */
+html[data-dyt-global_enable="true"][data-dyt-hide_left_sidebar="true"] tp-yt-app-drawer#guide,
+html[data-dyt-global_enable="true"][data-dyt-hide_left_sidebar="true"] ytd-mini-guide-renderer[role="navigation"],
+html[data-dyt-global_enable="true"][data-dyt-hide_left_sidebar="true"] yt-icon-button#guide-button,
+
+html[data-dyt-global_enable="true"][data-dyt-only_show_playlists="true"] ytd-guide-collapsible-section-entry-renderer #header,
+html[data-dyt-global_enable="true"][data-dyt-only_show_playlists="true"] #section-items > :not(:has(a[href^="/playlist"], a[href="/feed/playlists"])),
+html[data-dyt-global_enable="true"][data-dyt-only_show_playlists="true"] ytd-guide-collapsible-entry-renderer #expanded > ytd-guide-entry-renderer,
+
+html[data-dyt-global_enable="true"][data-dyt-hide_youtube_logo="true"] ytd-topbar-logo-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_home="true"] ytd-guide-entry-renderer:has(a:not(#logo)[href="/"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_home="true"] a:not(#logo)[href="/"],
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_home="true"] ytm-pivot-bar-item-renderer:nth-child(1),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_explore="true"] ytd-guide-entry-renderer:has(a[href="/feed/trending"], a[href="/feed/explore"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_explore="true"] a[href="/feed/trending"],
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_explore="true"] a[href="/feed/explore"],
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_explore="true"] ytm-chip-cloud-chip-renderer[chip-style="STYLE_EXPLORE_LAUNCHER_CHIP"],
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_shorts="true"] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_shorts="true"] a[title="Shorts"],
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_shorts="true"] ytm-pivot-bar-item-renderer:nth-child(2),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_subscriptions="true"] ytd-guide-entry-renderer:has(a[href="/feed/subscriptions"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_subscriptions="true"] a[href="/feed/subscriptions"],
+
+/* Siz / Kitaplık alt öğeleri */
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_history="true"] ytd-guide-entry-renderer:has(a[href="/feed/history"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_playlists="true"] ytd-guide-entry-renderer:has(a[href="/feed/playlists"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_watch_later="true"] ytd-guide-entry-renderer:has(a[href="/playlist?list=WL"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_liked_videos="true"] ytd-guide-entry-renderer:has(a[href="/playlist?list=LL"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_your_videos="true"] ytd-guide-entry-renderer:has(a[href*="studio.youtube.com"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_downloads="true"] ytd-guide-entry-renderer:has(a[href="/feed/downloads"]),
+
+/* Keşfet alt öğeleri (TR + EN) */
+html[data-dyt-global_enable="true"][data-dyt-hide_explore_music="true"] ytd-guide-entry-renderer:has(a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"], a[title="Müzik"], a[title="Music"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_explore_live="true"] ytd-guide-entry-renderer:has(a[href="/channel/UC4R8DWoMoI7CAwX8_LjQHig"], a[title="Canlı"], a[title="Live"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_explore_gaming="true"] ytd-guide-entry-renderer:has(a[href="/gaming"], a[title="Oyun"], a[title="Gaming"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_explore_sports="true"] ytd-guide-entry-renderer:has(a[href="/channel/UCEgdi0XIXXZ-qJOFPf4JSKw"], a[title="Spor"], a[title="Sports"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_explore_news="true"] ytd-guide-entry-renderer:has(a[href="/channel/UCYfdidRxbB8Qhf0Nx7ioOYw"], a[href="/feed/news_destination"], a[title="Haberler"], a[title="News"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_explore_podcasts="true"] ytd-guide-entry-renderer:has(a[href="/podcasts"], a[title="Podcast'ler"], a[title="Podcasts"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_explore_movies="true"] ytd-guide-entry-renderer:has(a[href="/feed/storefront"], a[title="Filmler"], a[title="Movies"], a[title="Movies & TV"]),
+
+/* YouTube'dan Daha Fazla alt öğeleri */
+html[data-dyt-global_enable="true"][data-dyt-hide_more_premium="true"] ytd-guide-entry-renderer:has(a[href="/premium"], a[title*="YouTube Premium" i]),
+html[data-dyt-global_enable="true"][data-dyt-hide_more_music="true"] ytd-guide-entry-renderer:has(a[href^="https://music.youtube.com"], a[title*="YouTube Music" i]),
+html[data-dyt-global_enable="true"][data-dyt-hide_more_kids="true"] ytd-guide-entry-renderer:has(a[href^="https://www.youtubekids.com"], a[title*="YouTube Kids" i]),
+html[data-dyt-global_enable="true"][data-dyt-hide_more_labs="true"] ytd-guide-entry-renderer:has(a[href*="youtube.com/new"], a[title*="YouTube Labs" i], a[title*="Labs" i]),
+
+/* Alt sistem öğeleri (TR + EN) */
+html[data-dyt-global_enable="true"][data-dyt-hide_sys_settings="true"] ytd-guide-entry-renderer:has(a[href="/account"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_sys_report_history="true"] ytd-guide-entry-renderer:has(a[href="/reporthistory"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_sys_help="true"] ytd-guide-entry-renderer:has(a[title="Yardım"], a[title="Help"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_sys_feedback="true"] ytd-guide-entry-renderer:has(a[title="Geri bildirim gönder"], a[title="Send feedback"]),
+
+/* Footer alt parçaları (ayrı ayrı) */
+html[data-dyt-global_enable="true"][data-dyt-hide_footer_primary="true"] #guide-links-primary,
+html[data-dyt-global_enable="true"][data-dyt-hide_footer_secondary="true"] #guide-links-secondary,
+html[data-dyt-global_enable="true"][data-dyt-hide_footer_copyright="true"] #copyright,
+
+/* Daraltılmış Mini Sol Menü (tekil + ana sol menü senkronu) */
+html[data-dyt-global_enable="true"][data-dyt-hide_mini_home="true"] ytd-mini-guide-entry-renderer:has(a[href="/"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_mini_home="true"] ytd-mini-guide-entry-renderer[aria-label="Ana Sayfa"],
+html[data-dyt-global_enable="true"][data-dyt-hide_mini_home="true"] ytd-mini-guide-entry-renderer[aria-label="Home"],
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_home="true"] ytd-mini-guide-entry-renderer:has(a[href="/"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_mini_shorts="true"] ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_mini_shorts="true"] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_shorts="true"] ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_shorts="true"] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html[data-dyt-global_enable="true"][data-dyt-hide_mini_subscriptions="true"] ytd-mini-guide-entry-renderer:has(a[href="/feed/subscriptions"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_nav_subscriptions="true"] ytd-mini-guide-entry-renderer:has(a[href="/feed/subscriptions"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_mini_you="true"] ytd-mini-guide-entry-renderer:has(a[href="/feed/you"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_mini_you="true"] ytd-mini-guide-entry-renderer[aria-label="Siz"],
+html[data-dyt-global_enable="true"][data-dyt-hide_mini_you="true"] ytd-mini-guide-entry-renderer[aria-label="You"],
+html[data-dyt-global_enable="true"][data-dyt-hide_section_you="true"] ytd-mini-guide-entry-renderer:has(a[href="/feed/you"]),
+
+/* Sol Menü Bölümleri (Tümü) */
+html[data-dyt-global_enable="true"][data-dyt-hide_section_subscriptions="true"] ytd-guide-section-renderer:has(a[href="/feed/subscriptions"]):not(:has(a[href="/"])),
+html[data-dyt-global_enable="true"][data-dyt-hide_section_you="true"] ytd-guide-section-renderer:has(a[href="/feed/history"]):not(:has(a[href="/"])),
+html[data-dyt-global_enable="true"][data-dyt-hide_section_explore="true"] ytd-guide-section-renderer:has(a[href="/feed/storefront"], a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_section_more="true"] ytd-guide-section-renderer:has(a[href="/premium"], a[href^="https://music.youtube.com"], a[href^="https://www.youtubekids.com"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_section_settings="true"] ytd-guide-section-renderer:has(a[href="/reporthistory"], a[href="/account"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_section_footer="true"] #guide-renderer > div#footer,
+
+/* --- D. Video Player (Oynatıcı UX & UI) --- */
+html[data-dyt-global_enable="true"][data-dyt-disable_fullscreen_scroll="true"] ytd-watch-flexy[fullscreen] div#columns,
+
+html[data-dyt-global_enable="true"][data-dyt-hide_end_of_video="true"] .html5-endscreen,
+html[data-dyt-global_enable="true"][data-dyt-hide_end_of_video="true"] .ytp-fullscreen-grid-stills-container,
+html[data-dyt-global_enable="true"][data-dyt-hide_info_cards="true"] .ytp-ce-element.ytp-ce-element,
+html[data-dyt-global_enable="true"][data-dyt-hide_overlay_suggestions="true"] .ytp-cards-teaser,
+html[data-dyt-global_enable="true"][data-dyt-hide_overlay_suggestions="true"] button.ytp-button.ytp-cards-button,
+html[data-dyt-global_enable="true"][data-dyt-hide_play_next_button="true"] a.ytp-next-button,
+html[data-dyt-global_enable="true"][data-dyt-hide_menu_buttons="true"] #menu-container,
+html[data-dyt-global_enable="true"][data-dyt-hide_menu_buttons="true"] #actions,
+html[data-dyt-global_enable="true"][data-dyt-hide_menu_buttons="true"] ytm-slim-video-action-bar-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_download_button="true"] ytd-download-button-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_download_button="true"] ytd-menu-renderer ytd-download-button-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_likes_count="true"] like-button-view-model .yt-spec-button-shape-next__button-text-content,
+html[data-dyt-global_enable="true"][data-dyt-hide_likes_count="true"] like-button-view-model .ytSpecButtonShapeNextButtonTextContent,
+html[data-dyt-global_enable="true"][data-dyt-hide_subscriber_count="true"] #owner-sub-count,
+html[data-dyt-global_enable="true"][data-dyt-hide_description="true"] ytd-watch-metadata #description,
+html[data-dyt-global_enable="true"][data-dyt-hide_embedded_more_videos="true"] div.ytp-pause-overlay,
+
+/* Player Settings (Gear) Menu Items */
+html[data-dyt-global_enable="true"][data-dyt-hide_player_menu_stable_volume="true"] .ytp-settings-menu .ytp-menuitem[data-dyt-gear-item="stable-volume"],
+html[data-dyt-global_enable="true"][data-dyt-hide_player_menu_volume_boost="true"] .ytp-settings-menu .ytp-menuitem[data-dyt-gear-item="volume-boost"],
+html[data-dyt-global_enable="true"][data-dyt-hide_player_menu_ambient="true"] .ytp-settings-menu .ytp-menuitem[data-dyt-gear-item="ambient"],
+html[data-dyt-global_enable="true"][data-dyt-hide_player_menu_annotations="true"] .ytp-settings-menu .ytp-menuitem[data-dyt-gear-item="annotations"],
+html[data-dyt-global_enable="true"][data-dyt-hide_player_menu_audio_track="true"] .ytp-settings-menu .ytp-menuitem[data-dyt-gear-item="audio-track"],
+html[data-dyt-global_enable="true"][data-dyt-hide_player_menu_subtitles="true"] .ytp-settings-menu .ytp-menuitem[data-dyt-gear-item="subtitles"],
+html[data-dyt-global_enable="true"][data-dyt-hide_player_menu_sleep_timer="true"] .ytp-settings-menu .ytp-menuitem[data-dyt-gear-item="sleep-timer"],
+html[data-dyt-global_enable="true"][data-dyt-hide_player_menu_speed="true"] .ytp-settings-menu .ytp-menuitem[data-dyt-gear-item="speed"],
+html[data-dyt-global_enable="true"][data-dyt-hide_player_menu_quality="true"] .ytp-settings-menu .ytp-menuitem[data-dyt-gear-item="quality"],
+
+/* Below-Video Action Buttons & (...) Menu Items */
+html[data-dyt-global_enable="true"][data-dyt-hide_action_thanks="true"] [data-dyt-action-item="thanks"],
+html[data-dyt-global_enable="true"][data-dyt-hide_action_thanks="true"] #actions button[aria-label*="Thanks" i],
+html[data-dyt-global_enable="true"][data-dyt-hide_action_thanks="true"] #actions button[aria-label*="Teşekkür" i],
+html[data-dyt-global_enable="true"][data-dyt-hide_action_save="true"] [data-dyt-action-item="save"],
+html[data-dyt-global_enable="true"][data-dyt-hide_action_report="true"] [data-dyt-action-item="report"],
+html[data-dyt-global_enable="true"][data-dyt-hide_action_clip="true"] [data-dyt-action-item="clip"],
+html[data-dyt-global_enable="true"][data-dyt-hide_action_clip="true"] #actions button[aria-label*="Clip" i],
+html[data-dyt-global_enable="true"][data-dyt-hide_action_clip="true"] #actions button[aria-label*="Klip" i],
+html[data-dyt-global_enable="true"][data-dyt-hide_action_ask="true"] [data-dyt-action-item="ask"],
+html[data-dyt-global_enable="true"][data-dyt-hide_action_ask="true"] #actions ytd-button-renderer:has(button[aria-label*="Ask" i]),
+html[data-dyt-global_enable="true"][data-dyt-hide_action_ask="true"] #actions yt-button-view-model:has(button[aria-label*="Ask" i]),
+
+/* Watch Sidebar */
+html[data-dyt-global_enable="true"][data-dyt-hide_sidebar_suggestions="true"] #secondary > div.circle,
+html[data-dyt-global_enable="true"][data-dyt-hide_sidebar_suggestions="true"] #related,
+html[data-dyt-global_enable="true"][data-dyt-hide_sidebar_suggestions="true"] ytm-item-section-renderer[section-identifier="related-items"],
+html[data-dyt-global_enable="true"][data-dyt-center_watch_contents="true"] ytd-watch-flexy #secondary,
+html[data-dyt-global_enable="true"][data-dyt-disable_sidebar_infinite_scroll="true"] #secondary #contents ytd-continuation-item-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_extra_sidebar_tags="true"] yt-chip-cloud-chip-renderer[data-dyt-hide-chip="true"],
+html[data-dyt-global_enable="true"][data-dyt-hide_live_chat="true"] #chat,
+
+/* Comments */
+html[data-dyt-global_enable="true"][data-dyt-hide_all_comments="true"] #comments,
+html[data-dyt-global_enable="true"][data-dyt-hide_all_comments="true"] #comment-teaser,
+html[data-dyt-global_enable="true"][data-dyt-hide_all_comments="true"] ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"],
+html[data-dyt-global_enable="true"][data-dyt-hide_all_comments="true"] ytm-comments-entry-point-header-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_non_timestamp_comments="true"] ytd-comment-thread-renderer:not([data-dyt-timestamp-comment="true"]),
+html[data-dyt-global_enable="true"][data-dyt-hide_comment_usernames="true"] #author-text,
+html[data-dyt-global_enable="true"][data-dyt-hide_comment_avatars="true"] #author-thumbnail,
+html[data-dyt-global_enable="true"][data-dyt-hide_comment_replies="true"] #replies.ytd-comment-thread-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_comment_upvotes="true"] #vote-count-middle.ytd-comment-action-buttons-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_comment_upvotes="true"] #vote-count-middle.ytd-comment-engagement-bar,
+
+/* --- E. Search & Channel --- */
+html[data-dyt-global_enable="true"][data-dyt-hide_search_suggestions="true"] div.sbdd_a,
+html[data-dyt-global_enable="true"][data-dyt-hide_search_suggestions="true"] .searchbox-dropdown,
+html[data-dyt-global_enable="true"][data-dyt-hide_search_suggestions="true"] .ytSearchboxComponentSuggestionsContainer,
+html[data-dyt-global_enable="true"][data-dyt-hide_search_promoted="true"] #container.ytd-search ytd-search-pyv-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_search_shorts="true"] #container.ytd-search ytd-video-renderer[data-dyt-is-short="true"],
+html[data-dyt-global_enable="true"][data-dyt-hide_search_shorts="true"] #container.ytd-search ytd-reel-shelf-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_search_shorts="true"] #container.ytd-search grid-shelf-view-model.ytGridShelfViewModelHost,
+html[data-dyt-global_enable="true"][data-dyt-hide_search_shorts="true"] ytm-search ytm-video-with-context-renderer[data-dyt-is-short="true"],
+html[data-dyt-global_enable="true"][data-dyt-hide_search_shorts="true"] ytm-search ytm-reel-shelf-renderer,
+
+html[data-dyt-global_enable="true"][data-dyt-hide_search_description="true"] ytd-search #contents .metadata-snippet-container,
+html[data-dyt-global_enable="true"][data-dyt-hide_search_description="true"] ytd-search #contents .metadata-snippet-container-one-line,
+html[data-dyt-global_enable="true"][data-dyt-hide_search_description="true"] ytd-search #contents #description-text,
+html[data-dyt-global_enable="true"][data-dyt-hide_search_description="true"] ytd-search #contents ytd-expandable-metadata-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_search_description="true"] ytd-search yt-lockup-view-model .ytContentMetadataViewModelMetadataRow:has(> .ytContentMetadataViewModelSpacer) ~ .ytContentMetadataViewModelMetadataRow,
+html[data-dyt-global_enable="true"][data-dyt-hide_search_description="true"] ytd-search yt-lockup-view-model .ytContentMetadataViewModelMetadataRow:has(> .ytContentMetadataViewModelMetadataTextMaxLines2),
+html[data-dyt-global_enable="true"][data-dyt-hide_search_description="true"] ytd-search yt-lockup-view-model yt-expandable-metadata-view-model,
+
+html[data-dyt-global_enable="true"][data-dyt-hide_search_extra_shelves="true"] #container.ytd-search ytd-shelf-renderer[data-dyt-extra-shelf="true"],
+html[data-dyt-global_enable="true"][data-dyt-disable_search_hover_slideshow="true"] #mouseover-overlay,
+html[data-dyt-global_enable="true"][data-dyt-disable_search_infinite_scroll="true"] .ytd-search #contents > ytd-continuation-item-renderer,
+
+html[data-dyt-global_enable="true"][data-dyt-hide_channel_for_you="true"] *[data-dyt-channel-for-you="true"],
+
+/* --- F. Subscriptions & Folders --- */
+html[data-dyt-global_enable="true"][data-dyt-hide_sub_shorts="true"] ytd-browse[page-subtype="subscriptions"] *[data-dyt-is-short="true"],
+html[data-dyt-global_enable="true"][data-dyt-hide_sub_shorts="true"] ytd-browse[page-subtype="subscriptions"] ytd-reel-shelf-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_sub_most_relevant="true"] ytd-rich-section-renderer[data-dyt-most-relevant="true"],
+html[data-dyt-global_enable="true"][data-dyt-hide_sub_live="true"] ytd-browse[page-subtype="subscriptions"] [data-dyt-badge="live"],
+html[data-dyt-global_enable="true"][data-dyt-hide_sub_upcoming="true"] ytd-browse[page-subtype="subscriptions"] [data-dyt-badge="upcoming"],
+html[data-dyt-global_enable="true"][data-dyt-hide_sub_premiere="true"] ytd-browse[page-subtype="subscriptions"] [data-dyt-badge="premiere"],
+html[data-dyt-global_enable="true"][data-dyt-hide_sub_vods="true"] ytd-browse[page-subtype="subscriptions"] [data-dyt-is-vod="true"],
+
+/* --- G. Other --- */
+html[data-dyt-global_enable="true"][data-dyt-hide_notification_bell="true"] ytd-notification-topbar-button-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_playlist_suggestions="true"] ytd-item-section-renderer[data-dyt-playlist-suggestions="true"],
+html[data-dyt-global_enable="true"][data-dyt-hide_context_boxes="true"] ytd-info-panel-container-renderer {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  content-visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* --- 2. DİNAMİK POLYMER KARTLARI: Sıfır Render Yükü & Etkileşimsizlik --- */
+html[data-dyt-global_enable="true"] [data-dyt-blocked="true"],
+html[data-dyt-global_enable="true"][data-dyt-enable_keyword_filter="true"] [data-dyt-keyword-blocked="true"],
+html[data-dyt-global_enable="true"][data-dyt-enable_channel_blocker="true"] [data-dyt-channel-blocked="true"],
+html[data-dyt-global_enable="true"][data-dyt-hide_all_shorts="true"] *[data-dyt-is-short="true"],
+html[data-dyt-global_enable="true"][data-dyt-hide_all_shorts="true"] ytm-shorts-lockup-view-model,
+html[data-dyt-global_enable="true"][data-dyt-folders_enabled="true"] [data-dyt-folder-hidden="true"],
+html[data-dyt-global_enable="true"][data-dyt-folders_hide_assigned_in_main_sidebar="true"] [data-dyt-sidebar-hidden="true"],
+html[data-dyt-global_enable="true"][data-dyt-folders_hide_assigned_in_main_sidebar="true"] [data-dyt-sidebar-folder-hidden="true"] {
+  display: none !important;
+  pointer-events: none !important;
+  content-visibility: hidden !important;
+  contain: strict !important;
+}
+
+/* --- 3. VIDEO KAPAKLARINI GİZLE: Sıfır Boşluk, En Sola Yaslı Yazı --- */
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] ytd-thumbnail,
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] yt-thumbnail-view-model,
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] ytd-playlist-thumbnail,
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] .yt-lockup-view-model-wiz__content-image,
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] .ytLockupViewModelContentImage,
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] ytd-compact-video-renderer #thumbnail,
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] ytd-video-renderer #thumbnail {
+  display: none !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 0 0 0 !important;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] #related ytd-compact-video-renderer #dismissible,
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] #related yt-lockup-view-model .yt-lockup-view-model-wiz,
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] #related yt-lockup-view-model .ytLockupViewModelWrapper,
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] ytd-video-renderer #dismissible {
+  gap: 0 !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  grid-template-columns: 1fr !important;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] #related ytd-compact-video-renderer .details,
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] #related yt-lockup-view-model .yt-lockup-view-model-wiz__metadata,
+html[data-dyt-global_enable="true"][data-dyt-hide_thumbnails="true"] ytd-video-renderer .text-wrapper {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* --- 4. VIDEO KAPAKLARINI KÜÇÜLT: Gerçek 16:9 Oranı, Grid Sütunları & Yan Çubuk --- */
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"][data-dyt-general_shrink_columns="5"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 5 !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"][data-dyt-general_shrink_columns="6"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 6 !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"][data-dyt-general_shrink_columns="7"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 7 !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"][data-dyt-general_shrink_columns="8"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 8 !important;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-item-margin: 10px !important;
+  --ytd-rich-grid-row-margin: 14px !important;
+}
+
+/* Grid kartlarında 16:9 oranı koru (Shorts raflarını bozma) */
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) ytd-thumbnail,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) yt-thumbnail-view-model,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) ytd-thumbnail img,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) yt-thumbnail-view-model img,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-grid-video-renderer ytd-thumbnail,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-grid-video-renderer ytd-thumbnail img {
+  aspect-ratio: 16 / 9 !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover !important;
+}
+
+/* Grid kartlarında kompakt metin ve boşluklar */
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) #video-title,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) .ytLockupMetadataViewModelTitle {
+  font-size: 1.3rem !important;
+  line-height: 1.75rem !important;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) #metadata-line,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) ytd-channel-name,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) .ytContentMetadataViewModelMetadataRow {
+  font-size: 1.1rem !important;
+  line-height: 1.5rem !important;
+}
+
+/* /watch sağ yan çubuğu (#related) kompakt 16:9 görünüm */
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related ytd-compact-video-renderer ytd-thumbnail,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related yt-lockup-view-model .yt-lockup-view-model-wiz__content-image,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related yt-lockup-view-model yt-thumbnail-view-model {
+  width: 112px !important;
+  min-width: 112px !important;
+  max-width: 112px !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related ytd-compact-video-renderer ytd-thumbnail img,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related yt-lockup-view-model yt-thumbnail-view-model img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related ytd-compact-video-renderer #video-title,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related yt-lockup-view-model .ytLockupMetadataViewModelTitle {
+  font-size: 1.25rem !important;
+  line-height: 1.65rem !important;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related ytd-compact-video-renderer #metadata-line,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related ytd-compact-video-renderer ytd-channel-name,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related yt-lockup-view-model .ytContentMetadataViewModelMetadataRow {
+  font-size: 1.1rem !important;
+  line-height: 1.45rem !important;
+}
+
+/* --- İzlenen Videoları Soluklaştırma (%80+) --- */
+html[data-dyt-global_enable="true"][data-dyt-watched_filter_mode="dim"] [data-dyt-watched="true"] {
+  opacity: 0.35 !important;
+  transition: opacity 0.2s ease;
+}
+html[data-dyt-global_enable="true"][data-dyt-watched_filter_mode="dim"] [data-dyt-watched="true"]:hover {
+  opacity: 0.9 !important;
+}
+
+/* --- Logo Bağlantısını Devre Dışı Bırak --- */
+html[data-dyt-global_enable="true"][data-dyt-disable_logo_link="true"] #logo[href="/"] {
+  pointer-events: none;
+}
+
+/* --- Sol Menü Gizlendiğinde İçeriği Hizala --- */
+html[data-dyt-global_enable="true"][data-dyt-hide_left_sidebar="true"] ytd-app[guide-persistent-and-visible] ytd-page-manager.ytd-app,
+html[data-dyt-global_enable="true"][data-dyt-hide_left_sidebar="true"] ytd-app[mini-guide-visible] ytd-page-manager.ytd-app,
+html[data-dyt-global_enable="true"][data-dyt-hide_left_sidebar="true"] ytd-playlist-sidebar-renderer,
+html[data-dyt-global_enable="true"][data-dyt-hide_left_sidebar="true"] ytd-playlist-header-renderer {
+  margin-left: 0 !important;
+  left: 0 !important;
+}
+
+/* --- Yalnızca Oynatma Listelerini Göster --- */
+html[data-dyt-global_enable="true"][data-dyt-only_show_playlists="true"] ytd-guide-collapsible-section-entry-renderer.ytd-guide-section-renderer {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* --- Video Sayfası İçeriği Ortala --- */
+html[data-dyt-global_enable="true"][data-dyt-center_watch_contents="true"] ytd-watch-flexy[flexy][is-two-columns_]:not([fullscreen]):not([theater]),
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-watch-flexy[flexy][is-two-columns_]:not([fullscreen]):not([theater]) {
+  --ytd-watch-flexy-max-player-width: calc(var(--ytd-watch-flexy-chat-max-height) * var(--ytd-watch-flexy-width-ratio) / var(--ytd-watch-flexy-height-ratio)) !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-center_watch_contents="true"] #columns {
+  justify-content: center;
+}
+
+/* --- Kanal Videolarını Tersten Sırala --- */
+html[data-dyt-global_enable="true"][data-dyt-reverse_channel_videos="true"] ytd-browse[page-subtype="channels"] #contents.ytd-rich-grid-renderer {
+  flex-direction: column-reverse;
+}
+
+/* --- Kapak Bulanıklaştırma --- */
+html[data-dyt-global_enable="true"][data-dyt-blur_thumbnails="true"] ytd-thumbnail img,
+html[data-dyt-global_enable="true"][data-dyt-blur_thumbnails="true"] ytd-playlist-thumbnail img,
+html[data-dyt-global_enable="true"][data-dyt-blur_thumbnails="true"] yt-thumbnail-view-model img,
+html[data-dyt-global_enable="true"][data-dyt-blur_thumbnails="true"] .video-thumbnail-img {
+  filter: blur(20px) !important;
+}
+
+/* --- Özel Ana Sayfa Grid Sütun Sayısı (3 / 4 / 5 / 6) --- */
+html[data-dyt-global_enable="true"][data-dyt-custom_grid_columns="3"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 3 !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-custom_grid_columns="4"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 4 !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-custom_grid_columns="5"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 5 !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-custom_grid_columns="6"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 6 !important;
+}
+
+/* --- Özel Kanal Sayfası Grid Sütun Sayısı (3 / 4 / 5 / 6) --- */
+html[data-dyt-global_enable="true"][data-dyt-channel_grid_columns="3"] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 3 !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-channel_grid_columns="4"] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 4 !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-channel_grid_columns="5"] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 5 !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-channel_grid_columns="6"] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 6 !important;
+}
+
+/* --- OLED Saf Siyah Tema --- */
+html[dark][data-dyt-global_enable="true"][data-dyt-theme_oled_black="true"],
+html[dark][data-dyt-global_enable="true"][data-dyt-theme_oled_black="true"] body,
+html[dark][data-dyt-global_enable="true"][data-dyt-theme_oled_black="true"] ytd-app,
+html[dark][data-dyt-global_enable="true"][data-dyt-theme_oled_black="true"] ytd-watch-flexy,
+html[dark][data-dyt-global_enable="true"][data-dyt-theme_oled_black="true"] #masthead-container,
+html[dark][data-dyt-global_enable="true"][data-dyt-theme_oled_black="true"] tp-yt-app-drawer#guide #contentContainer {
+  --yt-spec-base-background: #000000 !important;
+  --yt-spec-raised-background: #050505 !important;
+  background-color: #000000 !important;
+}
+
+/* --- Tam Pencere Modu (Viewport Fill) --- */
+html[data-dyt-global_enable="true"][data-dyt-player_viewport_fill="true"][data-dyt-page="watch"] #masthead-container {
+  display: none !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-player_viewport_fill="true"][data-dyt-page="watch"] #movie_player {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  z-index: 9990 !important;
+  background: #000 !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-player_viewport_fill="true"][data-dyt-page="watch"] #movie_player video.html5-main-video {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  object-fit: contain !important;
+}
+
+/* --- Gri Tonlama (Grayscale) --- */
+html[data-dyt-global_enable="true"][data-dyt-grayscale_mode="true"] ytd-app {
+  filter: grayscale(100%);
+}
+
+/* --- Arama Motoru Modu (Search Engine Mode) --- */
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] * {
+  visibility: hidden;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] #container.ytd-masthead,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-topbar-logo-renderer,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-topbar-logo-renderer *,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] #center.ytd-masthead,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] #center.ytd-masthead *,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-topbar-menu-button-renderer,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-topbar-menu-button-renderer *,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-popup-container,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-popup-container *,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-search,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-search *,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-watch-flexy,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-watch-flexy *,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] body > #player,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] body > #player *,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] body > #player-controls,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] body > #player-controls * {
+  visibility: visible;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-browse,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-channel-renderer,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-thumbnail,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] .ytp-ce-element.ytp-ce-element,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] #secondary,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] #top-row,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-merch-shelf-renderer,
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] #comments {
+  display: none !important;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-search {
+  position: absolute;
+  left: 0;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] ytd-video-renderer {
+  margin-top: 35px;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-search_engine_mode="true"] #container.ytd-masthead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  background-color: var(--yt-spec-base-background);
+}
