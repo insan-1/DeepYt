@@ -10,7 +10,7 @@
 - **İzleme Zamanı & Analiz Paneli:** Sıfır yük olay tabanlı (`play`/`pause`/`visibilitychange`) süre takibi, GitHub tarzı aktivite ısı haritası, 24 saatlik izleme ritmi, klasör + Shorts dağılımı ve **Gece Hırsızı** uyku saati takibi.
 - **4 Modlu JSON Yedekleme & Kilit:** Ayarlar, Klasörler (`Merge`/`Replace`), İstatistikler (`Merge`/`Replace`) ve Tam Yedek; PBKDF2 yerel şifre kilidi ve zamanlama.
 
-## Kurulum — Firefox & Zen Browser
+## Kurulum — Firefox
 - **Canlı Geliştirme (`test-zen.bat`):**
   ```bat
   test-zen.bat
@@ -22,7 +22,7 @@
   ```
   Çıktı `web-ext-artifacts/deepyt-0.1.0.zip` olarak oluşturulur. Kalıcı `.xpi` imzalama için [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) üzerinden **Self-Distribution** yüklemesi yapabilirsiniz.
 
-## Kurulum — Chrome, Brave, Edge, Opera (30 Saniye)
+## Kurulum — Chromium
 1. Chromium paketini üretin:
    ```bash
    npm run build:chrome
