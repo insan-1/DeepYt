@@ -1,6 +1,6 @@
 # DeepYt
 
-**Firefox / Zen Browser** (Gecko `>= 121.0`) ve **Chromium** (Chrome, Brave, Edge, Opera) için geliştirilmiş %100 ücretsiz, açık kaynak, sıfır telemetrili YouTube arayüz modifikasyon, yerel abonelik klasörleme ve gizlilik odaklı izleme analizi eklentisi.
+**Firefox (Gecko `>= 121.0`) ve **Chromium** (Chrome, Brave, Edge, Opera) için geliştirilmiş %100 ücretsiz, açık kaynak, sıfır telemetrili YouTube arayüz modifikasyon, yerel abonelik klasörleme ve gizlilik odaklı izleme analizi eklentisi.
 
 ## Özellikler
 - **Sıfır FOUC (`document_start`):** Tüm gizleme ve düzen kuralları sayfa çizilmeden saf CSS (`data-dyt-*`) ile uygulanır.
