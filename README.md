@@ -20,14 +20,14 @@
   npm run lint
   npm run build
   ```
-  Çıktı `web-ext-artifacts/deepyt-0.1.0.zip` olarak oluşturulur. Kalıcı `.xpi` imzalama için [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) üzerinden **Self-Distribution** yüklemesi yapabilirsiniz.
+  Çıktı `web-ext-artifacts/deepyt-0.1.1.zip` olarak oluşturulur. Kalıcı `.xpi` imzalama için [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) üzerinden **Self-Distribution** yüklemesi yapabilirsiniz.
 
 ## Kurulum — Chromium
 1. Chromium paketini üretin:
    ```bash
    npm run build:chrome
    ```
-   Bu komut `dist/chrome/` klasörünü ve `web-ext-artifacts/deepyt-chrome-0.1.0.zip` dosyasını oluşturur.
+   Bu komut `dist/chrome/` klasörünü ve `web-ext-artifacts/deepyt-chrome-0.1.1.zip` dosyasını oluşturur.
 2. Tarayıcıda uzantılar sayfasını açın (`chrome://extensions`, `brave://extensions`, `edge://extensions` veya `opera://extensions`).
 3. Sağ üstten **Geliştirici Modu (Developer mode)** anahtarını açın.
 4. **Paketsiz öğe yükle (Load unpacked)** butonuna tıklayıp `dist/chrome/` klasörünü seçin.

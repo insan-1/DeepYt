@@ -56,6 +56,17 @@
         });
       }
 
+      if (
+        DeepYt.observer &&
+        typeof DeepYt.observer.registerSync === 'function' &&
+        m.folders &&
+        typeof m.folders.syncNode === 'function'
+      ) {
+        DeepYt.observer.registerSync('folders-sync', (node) => {
+          m.folders.syncNode(node);
+        });
+      }
+
       if (DeepYt.observer) {
         DeepYt.observer.start();
       }

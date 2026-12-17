@@ -577,7 +577,7 @@
     disable_channel_autoplay: false,
     hide_channel_for_you: false,
     reverse_channel_videos: false,
-    channel_grid_columns: 'default', // 'default' | '3' | '4' | '5' | '6'
+    channel_grid_columns: 'default', // 'default' | '3' | '4' | '5' | '6' | '7' | '8'
 
     // --- F. Subscriptions & Folders ---
     hide_sub_shorts: false,
@@ -589,6 +589,7 @@
 
     folders_enabled: true,
     folders_sidebar_position: 'above', // 'above' | 'replace' | 'hidden'
+    sidebar_folders_position: 'above_subscriptions', // 'top' | 'above_subscriptions' | 'bottom'
     folders_hide_assigned_in_main_sidebar: false,
     folders_default_sub_folder: '__all__',
     folders_card_icon_position: 'meta', // 'meta' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'

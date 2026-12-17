@@ -9,8 +9,10 @@
   const DeepYt = (global.DeepYt = global.DeepYt || {});
   const SHORTS_GUARD_KEY = 'dyt_shorts_redirect_guard';
   const HOME_GUARD_KEY = 'dyt_home_redirect_guard';
+  const FAST_CFG_KEY = 'dyt_fast_redirect_cfg';
   const GUARD_TTL_MS = 8000;
   const HOME_GUARD_TTL_MS = 2000;
+  let logoInterceptorBound = false;
 
   const HOMEPAGE_TARGETS = {
     subscriptions: '/feed/subscriptions',
@@ -68,8 +70,116 @@
     writeGuard(HOME_GUARD_KEY, { target: targetPath, ts: Date.now() });
   }
 
+  function syncFastConfigCache(cfg) {
+    if (!cfg || typeof cfg !== 'object') return;
+    writeGuard(FAST_CFG_KEY, {
+      global_enable: cfg.global_enable === true,
+      redirect_homepage: cfg.redirect_homepage || 'off',
+      redirect_shorts_to_watch: Boolean(cfg.redirect_shorts_to_watch),
+      disable_logo_link: Boolean(cfg.disable_logo_link),
+    });
+  }
+
+  function navigateSpaOrFallback(targetPath) {
+    const doc = global.document;
+    const loc = global.location;
+    if (!loc) return;
+
+    if (doc && typeof doc.querySelector === 'function') {
+      const safeSelector = `ytd-guide-entry-renderer a[href="${targetPath}"], ytd-mini-guide-entry-renderer a[href="${targetPath}"]`;
+      const navLink = doc.querySelector(safeSelector);
+      if (navLink && typeof navLink.click === 'function') {
+        navLink.click();
+        return;
+      }
+
+      const appEl = doc.querySelector('ytd-app') || doc;
+      if (typeof global.CustomEvent === 'function' && appEl && typeof appEl.dispatchEvent === 'function') {
+        const browseMap = {
+          '/feed/subscriptions': 'FEsubscriptions',
+          '/feed/you': 'FEyou',
+          '/feed/playlists': 'FEplaylists',
+          '/feed/history': 'FEhistory',
+          '/feed/downloads': 'FEdownloads',
+          '/playlist?list=WL': 'VLWL',
+          '/playlist?list=LL': 'VLLL',
+        };
+        const browseId = browseMap[targetPath];
+        appEl.dispatchEvent(
+          new global.CustomEvent('yt-navigate-action', {
+            bubbles: true,
+            composed: true,
+            detail: {
+              endpoint: {
+                commandMetadata: {
+                  webCommandMetadata: {
+                    url: targetPath,
+                    webPageType: 'WEB_PAGE_TYPE_BROWSE',
+                    rootVe: 3854,
+                  },
+                },
+                ...(browseId ? { browseEndpoint: { browseId } } : {}),
+              },
+            },
+          })
+        );
+        if (typeof global.setTimeout === 'function') {
+          global.setTimeout(() => {
+            if (loc.pathname + loc.search !== targetPath) {
+              loc.href = targetPath;
+            }
+          }, 80);
+        }
+        return;
+      }
+    }
+
+    loc.href = targetPath;
+  }
+
+  function handleLogoClick(e) {
+    if (!e || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const target = e.target;
+    if (!target || typeof target.closest !== 'function') return;
+
+    const logoLink = target.closest(
+      'a#logo, ytd-topbar-logo-renderer a, ytm-topbar-logo-renderer a, #masthead a[href="/"], ytd-masthead a[href="/"]'
+    );
+    if (!logoLink) return;
+
+    const cfg = DeepYt.state || readGuard(FAST_CFG_KEY) || {};
+    if (cfg.global_enable !== true || cfg.disable_logo_link) return;
+
+    const homeTargetKey = cfg.redirect_homepage;
+    const targetPath = homeTargetKey && homeTargetKey !== 'off' ? HOMEPAGE_TARGETS[homeTargetKey] : '';
+    if (!targetPath) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === 'function') {
+      e.stopImmediatePropagation();
+    }
+
+    const loc = global.location;
+    if (loc && loc.pathname + loc.search === targetPath) {
+      return;
+    }
+
+    setHomeGuard(targetPath);
+    navigateSpaOrFallback(targetPath);
+  }
+
+  function bindLogoClickInterceptor() {
+    if (logoInterceptorBound) return;
+    const doc = global.document;
+    if (!doc || typeof doc.addEventListener !== 'function') return;
+    doc.addEventListener('click', handleLogoClick, true);
+    logoInterceptorBound = true;
+  }
+
   function run({ state, reason } = {}) {
     const cfg = state || DeepYt.state || {};
+    if (state) syncFastConfigCache(cfg);
     if (cfg.global_enable !== true) return false;
 
     const loc = global.location;
@@ -112,9 +222,18 @@
     return false;
   }
 
+  bindLogoClickInterceptor();
+
+  // document_start önbelleğinden 0ms yönlendirme (sayfa çizilmeden)
+  const fastCachedCfg = readGuard(FAST_CFG_KEY);
+  if (fastCachedCfg && fastCachedCfg.global_enable === true) {
+    run({ state: fastCachedCfg, reason: 'document_start_cache' });
+  }
+
   DeepYt.modules = DeepYt.modules || {};
   DeepYt.modules.redirects = {
     run,
+    handleLogoClick,
     HOMEPAGE_TARGETS,
     getShortsId,
   };

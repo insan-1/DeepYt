@@ -1,7 +1,7 @@
 # Privacy Policy / Gizlilik Politikası — DeepYt
 
 **Last updated / Son güncelleme:** December 17, 2026 / 17 Aralık 2026  
-**Extension / Eklenti:** DeepYt (`v0.1.0`)  
+**Extension / Eklenti:** DeepYt (`v0.1.1`)  
 **Repository & Issue Tracker / Depo & Sorunlar:** https://github.com/insan-1/DeepYt  
 **Contact / İletişim:** halilx612@gmail.com  
 

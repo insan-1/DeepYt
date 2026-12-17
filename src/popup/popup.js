@@ -471,6 +471,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         { value: '4', tr: '4 Sütun', en: '4 Columns' },
         { value: '5', tr: '5 Sütun', en: '5 Columns' },
         { value: '6', tr: '6 Sütun', en: '6 Columns' },
+        { value: '7', tr: '7 Sütun', en: '7 Columns' },
+        { value: '8', tr: '8 Sütun', en: '8 Columns' },
       ],
     },
 
@@ -767,6 +769,19 @@ document.addEventListener('DOMContentLoaded', async () => {
           { value: 'above', tr: 'Aboneliklerin Üstünde', en: 'Above Subscriptions' },
           { value: 'replace', tr: 'Aboneliklerin Yerine', en: 'Replace Subscriptions' },
           { value: 'hidden', tr: 'Gizli', en: 'Hidden' },
+        ],
+      })
+    );
+    cfgCard.appendChild(
+      createSettingRow({
+        key: 'sidebar_folders_position',
+        type: 'select',
+        tr: 'Klasörlerim Sıralaması',
+        en: 'Sidebar Folders Order',
+        options: [
+          { value: 'top', tr: 'En Üstte', en: 'Top' },
+          { value: 'above_subscriptions', tr: 'Aboneliklerin Üstünde (Siz Bölümünün Altında)', en: 'Above Subscriptions (Below You)' },
+          { value: 'bottom', tr: 'En Altta', en: 'Bottom' },
         ],
       })
     );

@@ -54,6 +54,7 @@
       tag === 'SVG' ||
       tag === 'PATH' ||
       tag === 'TP-YT-PAPER-TOOLTIP' ||
+      tag === 'TP-YT-PAPER-SPINNER' ||
       tag === 'YT-INTERACTION'
     ) {
       return false;

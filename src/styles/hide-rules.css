@@ -323,17 +323,102 @@ html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-
   --ytd-rich-grid-row-margin: 14px !important;
 }
 
-/* Grid kartlarında 16:9 oranı koru (Shorts raflarını bozma) */
-html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) ytd-thumbnail,
-html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) yt-thumbnail-view-model,
-html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) ytd-thumbnail img,
-html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-item-renderer:not([is-shorts-grid]) yt-thumbnail-view-model img,
-html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-grid-video-renderer ytd-thumbnail,
-html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-grid-video-renderer ytd-thumbnail img {
+/* Grid kartlarında kapsayıcı yüksekliğini içeriğe göre daraltırken 16:9 iskelet boyutunu koru (Shorts raflarını bozma) */
+html[data-dyt-global_enable="true"]:is(
+  [data-dyt-shrink_thumbnails="true"],
+  [data-dyt-custom_grid_columns="3"],
+  [data-dyt-custom_grid_columns="4"],
+  [data-dyt-custom_grid_columns="5"],
+  [data-dyt-custom_grid_columns="6"],
+  [data-dyt-channel_grid_columns="3"],
+  [data-dyt-channel_grid_columns="4"],
+  [data-dyt-channel_grid_columns="5"],
+  [data-dyt-channel_grid_columns="6"],
+  [data-dyt-channel_grid_columns="7"],
+  [data-dyt-channel_grid_columns="8"]
+) :is(ytd-rich-item-renderer:not([is-shorts-grid]), ytd-grid-video-renderer) :is(
+  a#thumbnail,
+  .yt-lockup-view-model-wiz__content-image,
+  .ytLockupViewModelContentImage
+) {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+}
+
+html[data-dyt-global_enable="true"]:is(
+  [data-dyt-shrink_thumbnails="true"],
+  [data-dyt-custom_grid_columns="3"],
+  [data-dyt-custom_grid_columns="4"],
+  [data-dyt-custom_grid_columns="5"],
+  [data-dyt-custom_grid_columns="6"],
+  [data-dyt-channel_grid_columns="3"],
+  [data-dyt-channel_grid_columns="4"],
+  [data-dyt-channel_grid_columns="5"],
+  [data-dyt-channel_grid_columns="6"],
+  [data-dyt-channel_grid_columns="7"],
+  [data-dyt-channel_grid_columns="8"]
+) :is(ytd-rich-item-renderer:not([is-shorts-grid]), ytd-grid-video-renderer) :is(
+  ytd-thumbnail,
+  yt-thumbnail-view-model,
+  .yt-thumbnail-view-model__image,
+  .ytThumbnailViewModelImage,
+  yt-image
+) {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9 !important;
+}
+
+html[data-dyt-global_enable="true"]:is(
+  [data-dyt-shrink_thumbnails="true"],
+  [data-dyt-custom_grid_columns="3"],
+  [data-dyt-custom_grid_columns="4"],
+  [data-dyt-custom_grid_columns="5"],
+  [data-dyt-custom_grid_columns="6"],
+  [data-dyt-channel_grid_columns="3"],
+  [data-dyt-channel_grid_columns="4"],
+  [data-dyt-channel_grid_columns="5"],
+  [data-dyt-channel_grid_columns="6"],
+  [data-dyt-channel_grid_columns="7"],
+  [data-dyt-channel_grid_columns="8"]
+) :is(ytd-rich-item-renderer:not([is-shorts-grid]), ytd-grid-video-renderer) :is(
+  ytd-thumbnail,
+  a#thumbnail,
+  yt-thumbnail-view-model,
+  .yt-thumbnail-view-model__image,
+  .ytThumbnailViewModelImage,
+  yt-image
+)::before {
+  padding-top: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html[data-dyt-global_enable="true"]:is(
+  [data-dyt-shrink_thumbnails="true"],
+  [data-dyt-custom_grid_columns="3"],
+  [data-dyt-custom_grid_columns="4"],
+  [data-dyt-custom_grid_columns="5"],
+  [data-dyt-custom_grid_columns="6"],
+  [data-dyt-channel_grid_columns="3"],
+  [data-dyt-channel_grid_columns="4"],
+  [data-dyt-channel_grid_columns="5"],
+  [data-dyt-channel_grid_columns="6"],
+  [data-dyt-channel_grid_columns="7"],
+  [data-dyt-channel_grid_columns="8"]
+) :is(ytd-rich-item-renderer:not([is-shorts-grid]), ytd-grid-video-renderer) :is(
+  ytd-thumbnail img,
+  yt-thumbnail-view-model img,
+  yt-image img
+) {
   aspect-ratio: 16 / 9 !important;
   width: 100% !important;
   height: auto !important;
   object-fit: cover !important;
+  display: block !important;
 }
 
 /* Grid kartlarında kompakt metin ve boşluklar */
@@ -353,12 +438,39 @@ html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] ytd-rich-
 /* /watch sağ yan çubuğu (#related) kompakt 16:9 görünüm */
 html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related ytd-compact-video-renderer ytd-thumbnail,
 html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related yt-lockup-view-model .yt-lockup-view-model-wiz__content-image,
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related yt-lockup-view-model .ytLockupViewModelContentImage,
 html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related yt-lockup-view-model yt-thumbnail-view-model {
   width: 112px !important;
   min-width: 112px !important;
   max-width: 112px !important;
-  aspect-ratio: 16 / 9 !important;
   height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related :is(ytd-compact-video-renderer, yt-lockup-view-model) :is(
+  a#thumbnail,
+  .yt-thumbnail-view-model__image,
+  .ytThumbnailViewModelImage,
+  yt-image
+) {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+}
+
+html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related :is(ytd-compact-video-renderer, yt-lockup-view-model) :is(
+  ytd-thumbnail,
+  a#thumbnail,
+  yt-thumbnail-view-model,
+  .yt-thumbnail-view-model__image,
+  .ytThumbnailViewModelImage,
+  yt-image
+)::before {
+  padding-top: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
 }
 
 html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related ytd-compact-video-renderer ytd-thumbnail img,
@@ -367,6 +479,7 @@ html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related 
   height: auto !important;
   aspect-ratio: 16 / 9 !important;
   object-fit: cover !important;
+  display: block !important;
 }
 
 html[data-dyt-global_enable="true"][data-dyt-shrink_thumbnails="true"] #related ytd-compact-video-renderer #video-title,
@@ -448,7 +561,7 @@ html[data-dyt-global_enable="true"][data-dyt-custom_grid_columns="6"] ytd-browse
   --ytd-rich-grid-items-per-row: 6 !important;
 }
 
-/* --- Özel Kanal Sayfası Grid Sütun Sayısı (3 / 4 / 5 / 6) --- */
+/* --- Özel Kanal Sayfası Grid Sütun Sayısı (3 / 4 / 5 / 6 / 7 / 8) & Tam Genişlik --- */
 html[data-dyt-global_enable="true"][data-dyt-channel_grid_columns="3"] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer {
   --ytd-rich-grid-items-per-row: 3 !important;
 }
@@ -460,6 +573,147 @@ html[data-dyt-global_enable="true"][data-dyt-channel_grid_columns="5"] ytd-brows
 }
 html[data-dyt-global_enable="true"][data-dyt-channel_grid_columns="6"] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer {
   --ytd-rich-grid-items-per-row: 6 !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-channel_grid_columns="7"] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 7 !important;
+}
+html[data-dyt-global_enable="true"][data-dyt-channel_grid_columns="8"] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 8 !important;
+}
+
+html[data-dyt-global_enable="true"]:is(
+  [data-dyt-channel_grid_columns="3"],
+  [data-dyt-channel_grid_columns="4"],
+  [data-dyt-channel_grid_columns="5"],
+  [data-dyt-channel_grid_columns="6"],
+  [data-dyt-channel_grid_columns="7"],
+  [data-dyt-channel_grid_columns="8"]
+) ytd-browse[page-subtype="channels"] :is(
+  &,
+  ytd-two-column-browse-results-renderer,
+  #primary,
+  ytd-rich-grid-renderer,
+  ytd-rich-grid-renderer > #contents,
+  #header,
+  ytd-c4-tabbed-header-renderer,
+  ytd-page-header-renderer,
+  #channel-header,
+  #channel-header-container,
+  #page-header-banner,
+  #page-header-container,
+  #inner-header-container,
+  #tabsContainer,
+  yt-tab-group-shape
+) {
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-dyt-global_enable="true"]:is(
+  [data-dyt-channel_grid_columns="3"],
+  [data-dyt-channel_grid_columns="4"],
+  [data-dyt-channel_grid_columns="5"],
+  [data-dyt-channel_grid_columns="6"],
+  [data-dyt-channel_grid_columns="7"],
+  [data-dyt-channel_grid_columns="8"]
+) ytd-browse[page-subtype="channels"] :is(
+  ytd-two-column-browse-results-renderer,
+  #primary,
+  ytd-rich-grid-renderer,
+  ytd-c4-tabbed-header-renderer,
+  ytd-page-header-renderer,
+  #channel-header,
+  #channel-header-container,
+  #page-header-banner,
+  #page-header-container,
+  #inner-header-container,
+  #tabsContainer,
+  yt-tab-group-shape
+) {
+  margin-inline: 0 !important;
+  margin-left: 0 !important;
+}
+
+html[data-dyt-global_enable="true"]:is(
+  [data-dyt-channel_grid_columns="3"],
+  [data-dyt-channel_grid_columns="4"],
+  [data-dyt-channel_grid_columns="5"],
+  [data-dyt-channel_grid_columns="6"],
+  [data-dyt-channel_grid_columns="7"],
+  [data-dyt-channel_grid_columns="8"]
+) ytd-browse[page-subtype="channels"] :is(
+  #channel-header-container,
+  #page-header-container,
+  #inner-header-container,
+  #page-header-banner,
+  #tabsContainer,
+  yt-tab-group-shape
+) {
+  justify-content: flex-start !important;
+  padding-inline: 16px !important;
+}
+
+html[data-dyt-global_enable="true"]:is(
+  [data-dyt-channel_grid_columns="3"],
+  [data-dyt-channel_grid_columns="4"],
+  [data-dyt-channel_grid_columns="5"],
+  [data-dyt-channel_grid_columns="6"],
+  [data-dyt-channel_grid_columns="7"],
+  [data-dyt-channel_grid_columns="8"]
+) ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer {
+  padding-inline: 16px !important;
+}
+
+html[data-dyt-global_enable="true"]:is(
+  [data-dyt-channel_grid_columns="3"],
+  [data-dyt-channel_grid_columns="4"],
+  [data-dyt-channel_grid_columns="5"],
+  [data-dyt-channel_grid_columns="6"],
+  [data-dyt-channel_grid_columns="7"],
+  [data-dyt-channel_grid_columns="8"]
+) ytd-browse[page-subtype="channels"] yt-horizontal-list-renderer {
+  position: relative !important;
+  padding-inline: 44px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+html[data-dyt-global_enable="true"]:is(
+  [data-dyt-channel_grid_columns="3"],
+  [data-dyt-channel_grid_columns="4"],
+  [data-dyt-channel_grid_columns="5"],
+  [data-dyt-channel_grid_columns="6"],
+  [data-dyt-channel_grid_columns="7"],
+  [data-dyt-channel_grid_columns="8"]
+) ytd-browse[page-subtype="channels"] yt-horizontal-list-renderer #scroll-container {
+  overflow: hidden !important;
+}
+
+html[data-dyt-global_enable="true"]:is(
+  [data-dyt-channel_grid_columns="3"],
+  [data-dyt-channel_grid_columns="4"],
+  [data-dyt-channel_grid_columns="5"],
+  [data-dyt-channel_grid_columns="6"],
+  [data-dyt-channel_grid_columns="7"],
+  [data-dyt-channel_grid_columns="8"]
+) ytd-browse[page-subtype="channels"] #left-arrow.yt-horizontal-list-renderer {
+  left: 4px !important;
+  right: auto !important;
+  z-index: 20 !important;
+}
+
+html[data-dyt-global_enable="true"]:is(
+  [data-dyt-channel_grid_columns="3"],
+  [data-dyt-channel_grid_columns="4"],
+  [data-dyt-channel_grid_columns="5"],
+  [data-dyt-channel_grid_columns="6"],
+  [data-dyt-channel_grid_columns="7"],
+  [data-dyt-channel_grid_columns="8"]
+) ytd-browse[page-subtype="channels"] #right-arrow.yt-horizontal-list-renderer {
+  right: 4px !important;
+  left: auto !important;
+  z-index: 20 !important;
 }
 
 /* --- OLED Saf Siyah Tema --- */

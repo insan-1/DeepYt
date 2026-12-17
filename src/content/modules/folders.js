@@ -36,6 +36,9 @@
   let localFolderWritePending = 0;
   let localFolderWriteResetTimer = null;
   let deferredCardRefreshTimer = null;
+  let docContextDelegated = false;
+  let syncRafId = null;
+  const pendingSyncNodes = new Set();
   let deferredCardRefreshRaf = 0;
 
   function markLocalFolderWrite() {
@@ -83,9 +86,10 @@
     );
   }
 
-  function buildSidebarSignature(pos, lang, folders, uniqueTotal) {
+  function buildSidebarSignature(pos, orderPos, lang, folders, uniqueTotal) {
     return JSON.stringify({
       pos,
+      orderPos,
       lang,
       activeFolderId,
       uniqueTotal,
@@ -875,6 +879,109 @@
     );
   }
 
+  function processCardAssignButton(card, folders, pos, label, cardSig, force) {
+    if (!card) return;
+    if (!force && (processedCardButtons.has(card) || (card.dataset && card.dataset.dytFolderSig === cardSig))) {
+      return;
+    }
+    if (card.parentElement && card.parentElement.closest(CARD_SELECTOR)) return;
+
+    const channels = extractChannelsFromEl(card);
+    const primary = channels[0];
+    if (!primary) return;
+
+    processedCardButtons.add(card);
+    if (card.dataset) {
+      card.dataset.dytFolderProcessed = '1';
+      card.dataset.dytFolderSig = cardSig;
+    }
+
+    const matchedFolders = findFoldersForChannels(channels, folders);
+    const isAssigned = matchedFolders.length > 0;
+    const firstFolder = matchedFolders[0] || null;
+
+    let btn = card.querySelector('.dyt-folder-card-btn');
+    const metaSlot = pos === 'meta' ? findMetaSlot(card) : null;
+    const effectivePos = pos === 'meta' && !metaSlot ? 'top-right' : pos;
+    const targetParent = effectivePos === 'meta' && metaSlot ? metaSlot : card;
+
+    if (btn && btn.parentElement !== targetParent) {
+      btn.remove();
+      btn = null;
+    }
+
+    if (!btn) {
+      if (effectivePos !== 'meta') {
+        card.classList.add('dyt-pos-rel');
+      }
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dyt-folder-card-btn pos-' + effectivePos;
+
+      card.addEventListener('mouseenter', () => {
+        if (!btn.classList.contains('pos-meta')) {
+          btn.style.display = 'flex';
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        if (!btn.classList.contains('pos-meta') && !btn.classList.contains('is-assigned')) {
+          btn.style.display = 'none';
+        }
+      });
+      const stopCardLink = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+      };
+      btn.addEventListener('pointerdown', stopCardLink, { capture: true });
+      btn.addEventListener('mousedown', stopCardLink, { capture: true });
+      btn.addEventListener(
+        'click',
+        (e) => {
+          stopCardLink(e);
+          const currentChannels = extractChannelsFromEl(card);
+          openFolderPopover(btn, currentChannels[0] || primary, DeepYt.state);
+        },
+        { capture: true }
+      );
+      targetParent.appendChild(btn);
+    } else {
+      btn.classList.remove(
+        'pos-meta',
+        'pos-top-left',
+        'pos-top-right',
+        'pos-bottom-left',
+        'pos-bottom-right'
+      );
+      btn.classList.add('pos-' + effectivePos);
+    }
+
+    // Eski inline konum/display kalıntılarını temizle
+    btn.style.removeProperty('top');
+    btn.style.removeProperty('left');
+    btn.style.removeProperty('right');
+    btn.style.removeProperty('bottom');
+
+    btn.textContent = '';
+    if (isAssigned && firstFolder) {
+      btn.classList.add('is-assigned');
+      btn.style.display = effectivePos === 'meta' ? 'inline-flex' : 'flex';
+      btn.style.setProperty('--dyt-card-color', firstFolder.color || '#e11d48');
+      btn.appendChild(createFolderIconEl(firstFolder));
+      btn.title = matchedFolders.map((f) => f.name).join(', ') + ' — ' + primary.name;
+    } else {
+      btn.classList.remove('is-assigned');
+      btn.style.removeProperty('--dyt-card-color');
+      if (effectivePos === 'meta') {
+        btn.style.display = 'inline-flex';
+      } else if (!card.matches(':hover')) {
+        btn.style.display = 'none';
+      }
+      btn.textContent = '📁';
+      btn.title = label + ': ' + primary.name;
+    }
+  }
+
   function injectAssignButtons(state, context, force) {
     const lang = state.language || 'tr';
     const label = DeepYt.t ? DeepYt.t('folderAddTo', lang) : 'Klasöre Ekle';
@@ -943,100 +1050,9 @@
     }
 
     const cards = document.querySelectorAll(CARD_SELECTOR);
+    const cardSig = `${lastFoldersFingerprint}|${pos}`;
     for (let i = 0; i < cards.length; i++) {
-      const card = cards[i];
-      if (!force && !posChanged && processedCardButtons.has(card)) continue;
-      if (card.parentElement && card.parentElement.closest(CARD_SELECTOR)) continue;
-      processedCardButtons.add(card);
-
-      const channels = extractChannelsFromEl(card);
-      const primary = channels[0];
-      if (!primary) continue;
-
-      const matchedFolders = findFoldersForChannels(channels, folders);
-      const isAssigned = matchedFolders.length > 0;
-      const firstFolder = matchedFolders[0] || null;
-
-      let btn = card.querySelector('.dyt-folder-card-btn');
-      const metaSlot = pos === 'meta' ? findMetaSlot(card) : null;
-      const effectivePos = pos === 'meta' && !metaSlot ? 'top-right' : pos;
-      const targetParent = effectivePos === 'meta' && metaSlot ? metaSlot : card;
-
-      if (btn && btn.parentElement !== targetParent) {
-        btn.remove();
-        btn = null;
-      }
-
-      if (!btn) {
-        if (effectivePos !== 'meta') {
-          card.classList.add('dyt-pos-rel');
-        }
-        btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'dyt-folder-card-btn pos-' + effectivePos;
-
-        card.addEventListener('mouseenter', () => {
-          if (!btn.classList.contains('pos-meta')) {
-            btn.style.display = 'flex';
-          }
-        });
-        card.addEventListener('mouseleave', () => {
-          if (!btn.classList.contains('pos-meta') && !btn.classList.contains('is-assigned')) {
-            btn.style.display = 'none';
-          }
-        });
-        const stopCardLink = (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          e.stopImmediatePropagation();
-        };
-        btn.addEventListener('pointerdown', stopCardLink, { capture: true });
-        btn.addEventListener('mousedown', stopCardLink, { capture: true });
-        btn.addEventListener(
-          'click',
-          (e) => {
-            stopCardLink(e);
-            const currentChannels = extractChannelsFromEl(card);
-            openFolderPopover(btn, currentChannels[0] || primary, DeepYt.state);
-          },
-          { capture: true }
-        );
-        targetParent.appendChild(btn);
-      } else {
-        btn.classList.remove(
-          'pos-meta',
-          'pos-top-left',
-          'pos-top-right',
-          'pos-bottom-left',
-          'pos-bottom-right'
-        );
-        btn.classList.add('pos-' + effectivePos);
-      }
-
-      // Eski inline konum/display kalıntılarını temizle
-      btn.style.removeProperty('top');
-      btn.style.removeProperty('left');
-      btn.style.removeProperty('right');
-      btn.style.removeProperty('bottom');
-
-      btn.textContent = '';
-      if (isAssigned && firstFolder) {
-        btn.classList.add('is-assigned');
-        btn.style.display = effectivePos === 'meta' ? 'inline-flex' : 'flex';
-        btn.style.setProperty('--dyt-card-color', firstFolder.color || '#e11d48');
-        btn.appendChild(createFolderIconEl(firstFolder));
-        btn.title = matchedFolders.map((f) => f.name).join(', ') + ' — ' + primary.name;
-      } else {
-        btn.classList.remove('is-assigned');
-        btn.style.removeProperty('--dyt-card-color');
-        if (effectivePos === 'meta') {
-          btn.style.display = 'inline-flex';
-        } else if (!card.matches(':hover')) {
-          btn.style.display = 'none';
-        }
-        btn.textContent = '📁';
-        btn.title = label + ': ' + primary.name;
-      }
+      processCardAssignButton(cards[i], folders, pos, label, cardSig, Boolean(force || posChanged));
     }
   }
 
@@ -1341,15 +1357,45 @@
     );
   }
 
-  function renderSidebarFolders(subsSection, state, folders) {
+  function placeSidebarSection(sec, subsSection, sectionsRoot, orderPos) {
+    const container = sectionsRoot || (subsSection && subsSection.parentElement);
+    if (!sec || !container) return;
+
+    if (orderPos === 'top') {
+      if (container.firstElementChild !== sec) {
+        container.insertBefore(sec, container.firstElementChild);
+      }
+      return;
+    }
+
+    if (orderPos === 'bottom') {
+      if (container.lastElementChild !== sec) {
+        container.appendChild(sec);
+      }
+      return;
+    }
+
+    // Varsayılan: 'above_subscriptions' (Siz bölümünün altı, Aboneliklerin üstü)
+    if (subsSection && subsSection.parentElement === container) {
+      if (sec.nextElementSibling !== subsSection) {
+        container.insertBefore(sec, subsSection);
+      }
+    }
+  }
+
+  function renderSidebarFolders(subsSection, state, folders, sectionsRoot) {
     const pos = state.folders_sidebar_position || 'above';
+    const orderPos = state.sidebar_folders_position || 'above_subscriptions';
     const existing = document.getElementById('dyt-folder-sidebar-section');
     const lang = state.language || 'tr';
     const uniqueTotal = countUniqueFolderedChannels(folders);
 
-    const sig = buildSidebarSignature(pos, lang, folders, uniqueTotal);
+    const sig = buildSidebarSignature(pos, orderPos, lang, folders, uniqueTotal);
 
-    if (existing && sig === lastSidebarSignature) return;
+    if (existing && sig === lastSidebarSignature) {
+      placeSidebarSection(existing, subsSection, sectionsRoot, orderPos);
+      return;
+    }
     lastSidebarSignature = sig;
 
     const sec = existing || document.createElement('div');
@@ -1437,9 +1483,7 @@
       sec.appendChild(item);
     }
 
-    if (!existing && subsSection.parentElement) {
-      subsSection.parentElement.insertBefore(sec, subsSection);
-    }
+    placeSidebarSection(sec, subsSection, sectionsRoot, orderPos);
   }
 
   function findSubscriptionsSection() {
@@ -1458,29 +1502,72 @@
     return null;
   }
 
-  function bindSidebarContextDelegation(subsSection) {
-    if (!subsSection || subsSection.dataset.dytCtxDelegated === '1') return;
-    subsSection.dataset.dytCtxDelegated = '1';
-    subsSection.addEventListener(
+  function bindDocumentContextDelegation() {
+    if (docContextDelegated) return;
+    const doc = global.document;
+    if (!doc || typeof doc.addEventListener !== 'function') return;
+    docContextDelegated = true;
+
+    doc.addEventListener(
       'contextmenu',
       (e) => {
-        if (e.shiftKey) return;
-        const entry =
-          e.target && typeof e.target.closest === 'function'
-            ? e.target.closest('ytd-guide-entry-renderer')
-            : null;
-        if (!entry || !subsSection.contains(entry)) return;
-        const ch = extractGuideEntryChannel(entry);
-        if (!ch) return;
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        openFolderPopover({ clientX: e.clientX, clientY: e.clientY }, ch, DeepYt.state, {
-          sidebarEntry: entry,
-        });
+        if (!e || e.shiftKey) return;
+        const cfg = DeepYt.state || {};
+        if (cfg.global_enable !== true || cfg.folders_enabled !== true) return;
+
+        const rawTarget = e.target;
+        const el =
+          rawTarget && rawTarget.nodeType === 1
+            ? rawTarget
+            : rawTarget && rawTarget.parentElement
+              ? rawTarget.parentElement
+              : null;
+        if (!el || typeof el.closest !== 'function') return;
+
+        // Klasörlerim bölümünün kendi sağ tık menüsüne dokunma
+        if (el.closest('#dyt-folder-sidebar-section')) return;
+
+        // 1. Sol menüdeki abonelik kanalları
+        const guideEntry = el.closest('ytd-guide-entry-renderer');
+        if (guideEntry) {
+          const ch = extractGuideEntryChannel(guideEntry);
+          if (!ch) return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (typeof e.stopImmediatePropagation === 'function') {
+            e.stopImmediatePropagation();
+          }
+          openFolderPopover({ clientX: e.clientX, clientY: e.clientY }, ch, cfg, {
+            sidebarEntry: guideEntry,
+          });
+          return;
+        }
+
+        // 2. Video kartındaki kanal linki
+        const channelLink = el.closest(
+          'a[href^="/@"], a[href^="/channel/"], a[href^="/c/"], a[href^="/user/"]'
+        );
+        if (channelLink) {
+          const cardOrMeta = channelLink.closest(
+            'ytd-channel-name, ytd-rich-item-renderer, ytd-grid-video-renderer, ytd-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model'
+          );
+          if (!cardOrMeta) return;
+          const ch = extractChannelFromEl(cardOrMeta);
+          if (!ch) return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (typeof e.stopImmediatePropagation === 'function') {
+            e.stopImmediatePropagation();
+          }
+          openFolderPopover({ clientX: e.clientX, clientY: e.clientY }, ch, cfg);
+        }
       },
       { capture: true }
     );
+  }
+
+  function bindSidebarContextDelegation(_subsSection) {
+    bindDocumentContextDelegation();
   }
 
   function checkSidebarExpander(subsSection, state) {
@@ -1581,28 +1668,42 @@
 
   function handleSidebarFolders(state) {
     const pos = state.folders_sidebar_position || 'above';
+    const orderPos = state.sidebar_folders_position || 'above_subscriptions';
     const existing = document.getElementById('dyt-folder-sidebar-section');
+    const sectionsRoot = document.querySelector('ytd-guide-renderer #sections, #sections');
     const subsSection = findSubscriptionsSection();
 
     if (subsSection) {
       bindSidebarContextDelegation(subsSection);
     }
 
-    if (!subsSection || pos === 'hidden') {
+    if (pos === 'hidden') {
       if (existing) existing.remove();
       if (subsSection) subsSection.style.removeProperty('display');
       return;
     }
 
-    if (pos === 'replace') {
-      subsSection.style.display = 'none';
-    } else {
-      subsSection.style.removeProperty('display');
+    if (orderPos === 'above_subscriptions' && !subsSection) {
+      return;
+    }
+
+    if (!subsSection && !sectionsRoot) {
+      return;
+    }
+
+    if (subsSection) {
+      if (pos === 'replace') {
+        subsSection.style.display = 'none';
+      } else {
+        subsSection.style.removeProperty('display');
+      }
     }
 
     const folders = getSortedFolders(state);
-    renderSidebarFolders(subsSection, state, folders);
-    hideCategorizedSidebarEntries(subsSection, state, folders);
+    renderSidebarFolders(subsSection, state, folders, sectionsRoot);
+    if (subsSection) {
+      hideCategorizedSidebarEntries(subsSection, state, folders);
+    }
   }
 
   // =========================================================================
@@ -1785,6 +1886,132 @@
     closeContextMenu();
   }
 
+  function flushPendingSyncCards() {
+    syncRafId = null;
+    if (pendingSyncNodes.size === 0) return;
+
+    const nodes = Array.from(pendingSyncNodes);
+    pendingSyncNodes.clear();
+
+    const cfg = DeepYt.state || {};
+    if (cfg.global_enable !== true || cfg.folders_enabled !== true) return;
+
+    const folders = getSortedFolders(cfg);
+    const pos = getCardPosition(cfg);
+    const lang = cfg.language || 'tr';
+    const label = DeepYt.t ? DeepYt.t('folderAddTo', lang) : 'Klasöre Ekle';
+    const cardSig = `${buildFoldersFingerprint(cfg.folders)}|${pos}`;
+    const path = global.location ? String(global.location.pathname || '') : '';
+    const isSubs = path.startsWith('/feed/subscriptions');
+    const subsPage = isSubs ? document.querySelector('ytd-browse[page-subtype="subscriptions"]') : null;
+    const currentId = isSubs ? resolveActiveFolderId(cfg) : '__all__';
+    const activeFolder = isSubs ? folders.find((f) => f.id === currentId) || null : null;
+    const index = isSubs && currentId !== '__all__' ? getFolderIndex(folders) : null;
+    const activeKeySet = activeFolder && index ? index.byFolderId.get(activeFolder.id) : null;
+
+    for (let n = 0; n < nodes.length; n++) {
+      const root = nodes[n];
+      if (!root || !root.isConnected) continue;
+
+      const cardList = [];
+      if (typeof root.matches === 'function' && root.matches(CARD_SELECTOR)) {
+        cardList.push(root);
+      } else if (typeof root.querySelectorAll === 'function') {
+        const found = root.querySelectorAll(CARD_SELECTOR);
+        for (let i = 0; i < found.length; i++) cardList.push(found[i]);
+      }
+
+      for (let i = 0; i < cardList.length; i++) {
+        const card = cardList[i];
+        if (card.parentElement && card.parentElement.closest(CARD_SELECTOR)) continue;
+
+        processCardAssignButton(card, folders, pos, label, cardSig, false);
+
+        if (subsPage && currentId !== '__all__' && index) {
+          const { channels, keys } = getCachedCardChannels(card);
+          let show = false;
+          if (currentId === '__uncategorized__') {
+            show = channels.length > 0 ? !keys.some((k) => index.allKeys.has(k)) : true;
+          } else if (activeFolder && activeKeySet) {
+            for (let k = 0; k < keys.length; k++) {
+              if (activeKeySet.has(keys[k])) {
+                show = true;
+                break;
+              }
+            }
+            if (show && activeFolder.hideShorts && card.getAttribute('data-dyt-is-short') === 'true') {
+              show = false;
+            }
+          }
+          if (show) {
+            card.removeAttribute('data-dyt-folder-hidden');
+            if ('inert' in card && card.inert) card.inert = false;
+          } else {
+            card.setAttribute('data-dyt-folder-hidden', 'true');
+            if ('inert' in card) card.inert = true;
+          }
+        }
+      }
+    }
+  }
+
+  function scheduleSyncCardsRaf() {
+    if (syncRafId !== null) return;
+    if (typeof global.requestAnimationFrame === 'function') {
+      syncRafId = global.requestAnimationFrame(flushPendingSyncCards);
+    } else {
+      syncRafId = global.setTimeout(flushPendingSyncCards, 0);
+    }
+  }
+
+  function syncNode(node) {
+    if (!node || node.nodeType !== 1) return;
+    const tag = node.tagName;
+    if (
+      tag === 'YTD-RICH-GRID-SLIM-MEDIA' ||
+      tag === 'YTD-GHOST-GRID-RENDERER' ||
+      tag === 'TP-YT-PAPER-SPINNER'
+    ) {
+      return;
+    }
+
+    const cfg = DeepYt.state || {};
+    if (cfg.global_enable !== true || cfg.folders_enabled !== true) return;
+
+    const sidebarMissing = !document.getElementById('dyt-folder-sidebar-section');
+    const isGuideNode =
+      (typeof node.matches === 'function' &&
+        node.matches('ytd-guide-renderer, ytd-guide-section-renderer, ytd-guide-entry-renderer, #sections')) ||
+      (typeof node.closest === 'function' &&
+        Boolean(node.closest('ytd-guide-renderer, #sections'))) ||
+      (typeof node.querySelector === 'function' &&
+        Boolean(node.querySelector('ytd-guide-section-renderer, ytd-guide-entry-renderer, #sections')));
+
+    if (isGuideNode && (sidebarMissing || (cfg.sidebar_folders_position || 'above_subscriptions') === 'above_subscriptions')) {
+      handleSidebarFolders(cfg);
+    }
+
+    const path = global.location ? String(global.location.pathname || '') : '';
+    if (path.startsWith('/feed/subscriptions') && !document.getElementById('dyt-folder-chip-bar')) {
+      const subsPage = document.querySelector('ytd-browse[page-subtype="subscriptions"]');
+      if (subsPage) {
+        const currentId = resolveActiveFolderId(cfg);
+        activeFolderId = currentId;
+        renderChipBar(subsPage, cfg, currentId, getSortedFolders(cfg));
+      }
+    }
+
+    const hasCards =
+      (typeof node.matches === 'function' &&
+        node.matches('ytd-rich-item-renderer, ytd-grid-video-renderer, yt-lockup-view-model, ytd-video-renderer, ytd-compact-video-renderer')) ||
+      (typeof node.querySelector === 'function' &&
+        Boolean(node.querySelector('ytd-rich-item-renderer, ytd-grid-video-renderer')));
+    if (hasCards) {
+      pendingSyncNodes.add(node);
+      scheduleSyncCardsRaf();
+    }
+  }
+
   function run({ state, context, force } = {}) {
     const cfg = state || DeepYt.state || {};
     if (cfg.global_enable !== true || cfg.folders_enabled !== true) {
@@ -1809,9 +2036,12 @@
     }
   }
 
+  bindDocumentContextDelegation();
+
   DeepYt.modules = DeepYt.modules || {};
   DeepYt.modules.folders = {
     run,
+    syncNode,
     splitCollabNames,
     countUniqueFolderedChannels,
     getUniqueChannelKey,
